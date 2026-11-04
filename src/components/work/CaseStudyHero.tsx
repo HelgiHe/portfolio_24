@@ -20,19 +20,10 @@ export function CaseStudyHero({ project, meta }: CaseStudyHeroProps) {
     <section className={isCompact ? "pt-8 md:pt-12 lg:pt-14" : "pt-10 md:pt-14 lg:pt-18"}>
       <div className="grid grid-cols-1 gap-y-12 lg:grid-cols-12 lg:gap-x-12 xl:gap-x-16">
         <div className="lg:col-span-7 xl:col-span-8">
-          <motion.p
-            className="text-[12px] uppercase tracking-[0.08em] text-[var(--color-text-muted)]"
-            initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={reduceMotion ? { duration: 0 } : { duration: 0.65, ease }}
-          >
-            {project.number}
-          </motion.p>
-
           <motion.h1
             className={isCompact
-              ? "mt-4 text-[clamp(3.75rem,8vw,8rem)] font-medium leading-[0.9] tracking-[-0.05em] text-[var(--color-text)]"
-              : "mt-4 text-[clamp(3.5rem,17vw,6rem)] font-medium leading-[0.88] tracking-[-0.055em] text-[var(--color-text)] md:text-[clamp(4rem,10vw,10rem)] md:leading-[0.9]"}
+              ? "text-[clamp(3.75rem,8vw,8rem)] font-medium leading-[0.9] tracking-[-0.05em] text-[var(--color-text)]"
+              : "text-[clamp(3.5rem,17vw,6rem)] font-medium leading-[0.88] tracking-[-0.055em] text-[var(--color-text)] md:text-[clamp(4rem,10vw,10rem)] md:leading-[0.9]"}
             initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={reduceMotion ? { duration: 0 } : { duration: 0.72, delay: 0.04, ease }}
@@ -80,8 +71,8 @@ export function CaseStudyHero({ project, meta }: CaseStudyHeroProps) {
         <motion.div
           layoutId={layoutId}
           className={isCompact
-            ? "relative aspect-[16/10] w-full bg-[var(--color-bg-elevated)]"
-            : "relative aspect-[16/10] w-full bg-[var(--color-bg-elevated)] md:aspect-[16/9]"}
+            ? "relative aspect-[16/10] w-full rounded-[2px] border border-[rgba(17,17,17,0.05)] bg-[var(--color-bg-elevated)]"
+            : "relative aspect-[16/10] w-full rounded-[2px] border border-[rgba(17,17,17,0.05)] bg-[var(--color-bg-elevated)] md:aspect-[16/9]"}
         >
           <Image
             src={project.heroImage.src}

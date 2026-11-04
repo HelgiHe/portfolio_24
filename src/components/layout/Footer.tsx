@@ -41,18 +41,13 @@ export function Footer() {
               className="lg:col-span-8 xl:col-span-8"
               {...fadeUp(0, reduceMotion, 16)}
             >
-              <h2 className="max-w-[11ch] text-[clamp(3.5rem,7vw,7.5rem)] font-medium leading-[0.92] tracking-[-0.055em] text-[var(--color-text)]">
-                Have something interesting in mind?
-              </h2>
+
             </motion.div>
 
             <motion.div
               className="lg:col-span-4 lg:self-end xl:col-span-4 xl:pb-4"
               {...fadeUp(0.08, reduceMotion, 12)}
             >
-              <p className="text-[15px] leading-[1.5] text-[var(--color-text-secondary)]">
-                Let&apos;s build it together.
-              </p>
 
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
@@ -74,7 +69,6 @@ export function Footer() {
 
           <div className="border-t border-[var(--color-border)] py-6 md:py-7">
             <div className="flex flex-col gap-4 text-[11px] leading-[1.5] text-[var(--color-text-muted)] md:flex-row md:items-center md:justify-between md:text-[12px]">
-              <p>© {currentYear} Helgi Helgason</p>
 
               <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-8">
                 <p>Reykjavík, Iceland</p>

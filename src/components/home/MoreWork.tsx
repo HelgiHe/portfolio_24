@@ -5,6 +5,7 @@ const moreWorkProjects = [
   {
     title: "Heilsuvera",
     slug: "heilsuvera",
+    website: "https://www.heilsuvera.is/heilsuheimur/",
     category: "Interactive health tools · Web",
     description:
       "Assessments, calculators and configurable health experiences.",
@@ -12,6 +13,7 @@ const moreWorkProjects = [
   {
     title: "Distica",
     slug: "distica",
+    website: "https://www.distica.is",
     category: "Healthcare / E-commerce · Web",
     description:
       "Digital commerce platform for Iceland's healthcare sector.",
@@ -19,6 +21,7 @@ const moreWorkProjects = [
   {
     title: "Velvera",
     slug: "velvera",
+    website: "https://www.velvera.is",
     category: "E-commerce · Web",
     description: "Beauty and wellness retail experience.",
   },

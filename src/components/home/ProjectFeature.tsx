@@ -1,16 +1,15 @@
 "use client";
 
-import Link from "next/link";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 
 type ProjectFeatureProps = {
-  number: string;
   title: string;
   category: string;
   description: string;
   image: string;
   slug: string;
+  website: string;
   imageAlt?: string;
   reverse?: boolean;
   imagePosition?: string;
@@ -44,12 +43,12 @@ function fadeUp(delay = 0, reduceMotion = false) {
 }
 
 export function ProjectFeature({
-  number,
   title,
   category,
   description,
   image,
   slug,
+  website,
   imageAlt,
   reverse = false,
   imagePosition = "object-center",
@@ -58,7 +57,7 @@ export function ProjectFeature({
   imageOpacity = 0.97,
 }: ProjectFeatureProps) {
   const reduceMotion = useReducedMotion() ?? false;
-  const href = `/work/${slug}`;
+  const href = website;
   const layoutId = `project-image-${slug}`;
 
   return (
@@ -69,15 +68,7 @@ export function ProjectFeature({
             reverse ? "lg:col-start-9" : ""
           }`}
         >
-          <motion.p
-            className="text-[12px] uppercase tracking-[0.08em] text-[var(--color-text-muted)]"
-            {...fadeUp(0, reduceMotion)}
-          >
-            {number}
-          </motion.p>
-
           <motion.div
-            className="mt-4 lg:mt-5"
             {...fadeUp(0.05, reduceMotion)}
           >
             <h2 className="text-[clamp(2.5rem,5vw,5rem)] font-medium leading-[0.92] tracking-[-0.055em] text-[var(--color-text)]">
@@ -99,13 +90,18 @@ export function ProjectFeature({
           transition={reduceMotion ? { duration: 0 } : { duration: 0.85, ease }}
         >
           <motion.div layoutId={layoutId}>
-            <Link
+            <a
               href={href}
+              target="_blank"
+              rel="noopener noreferrer"
               className="group block overflow-hidden rounded-[2px] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--color-text)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--color-bg)]"
-              aria-label={`View ${title} case study`}
+              aria-label={`Visit ${title} website`}
             >
               <motion.div
-                className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--color-bg-elevated)]"
+                className="relative aspect-[16/10] w-full overflow-hidden rounded-[2px] border border-[rgba(17,17,17,0.05)] bg-[var(--color-bg-elevated)]"
+                style={{
+                  boxShadow: "0 10px 30px rgba(0, 0, 0, 0.045)",
+                }}
                 whileHover={reduceMotion ? undefined : { scale: 1.015 }}
                 transition={{ duration: 0.6, ease }}
               >
@@ -122,7 +118,7 @@ export function ProjectFeature({
                   priority={priority}
                 />
               </motion.div>
-            </Link>
+            </a>
           </motion.div>
         </motion.div>
 
@@ -143,11 +139,13 @@ export function ProjectFeature({
           }`}
           {...fadeUp(0.14, reduceMotion)}
         >
-          <Link
+          <a
             href={href}
+            target="_blank"
+            rel="noopener noreferrer"
             className="group inline-flex items-center gap-2 border-b border-[var(--color-text)] pb-[2px] text-[13px] leading-none text-[var(--color-text)] transition-[padding] duration-300 ease-out hover:pr-1 focus-visible:pr-1 focus-visible:outline-none"
           >
-            <span>View case study</span>
+            <span>Visit website</span>
             <motion.span
               aria-hidden="true"
               className="inline-block"
@@ -156,7 +154,7 @@ export function ProjectFeature({
             >
               ↗
             </motion.span>
-          </Link>
+          </a>
         </motion.div>
       </div>
     </article>

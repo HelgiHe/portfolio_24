@@ -3,8 +3,9 @@ import { ProjectFeature } from "./ProjectFeature";
 
 const featuredProjects = [
   {
-    number: "01",
+
     slug: "harpa",
+    website: "https://www.harpa.is",
     title: "Harpa",
     category: "Cultural platform · Web",
     description:
@@ -15,8 +16,9 @@ const featuredProjects = [
     priority: true,
   },
   {
-    number: "02",
+
     slug: "epli",
+    website: "https://www.epli.is",
     title: "Epli",
     category: "E-commerce · Web",
     description:
@@ -28,8 +30,9 @@ const featuredProjects = [
     imagePosition: "object-center",
   },
   {
-    number: "03",
+
     slug: "skagi",
+    website: "https://www.skagi.is",
     title: "Skagi",
     category: "Financial platform · Web",
     description:

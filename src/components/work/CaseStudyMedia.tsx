@@ -47,7 +47,7 @@ export function CaseStudyMedia({ block }: CaseStudyMediaProps) {
           <div className="grid grid-cols-1 gap-4 md:gap-6">
             {block.items[0] ? (
               <figure>
-                <div className="relative overflow-hidden rounded-[2px] bg-[var(--color-bg)] aspect-[16/10] md:aspect-[16/9]">
+                <div className="relative overflow-hidden rounded-[2px] border border-[rgba(17,17,17,0.05)] bg-[var(--color-bg)] aspect-[16/10] md:aspect-[16/9]">
                   <Image
                     src={block.items[0].src}
                     alt={block.items[0].alt}
@@ -67,7 +67,7 @@ export function CaseStudyMedia({ block }: CaseStudyMediaProps) {
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
               {block.items.slice(1).map((item) => (
                 <figure key={item.src}>
-                  <div className="relative overflow-hidden rounded-[2px] bg-[var(--color-bg)] aspect-[4/5]">
+                  <div className="relative overflow-hidden rounded-[2px] border border-[rgba(17,17,17,0.05)] bg-[var(--color-bg)] aspect-[4/5]">
                     <Image
                       src={item.src}
                       alt={item.alt}
@@ -97,7 +97,7 @@ export function CaseStudyMedia({ block }: CaseStudyMediaProps) {
             <figure key={item.src}>
               <div
                 className={cn(
-                  "relative overflow-hidden rounded-[2px] bg-[var(--color-bg-elevated)]",
+                  "relative overflow-hidden rounded-[2px] border border-[rgba(17,17,17,0.05)] bg-[var(--color-bg-elevated)]",
                   aspectClass(item.aspect),
                 )}
               >

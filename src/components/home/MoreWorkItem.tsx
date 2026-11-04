@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 
 type MoreWorkItemProps = {
@@ -8,6 +7,7 @@ type MoreWorkItemProps = {
   category: string;
   description: string;
   slug: string;
+  website: string;
 };
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -17,14 +17,17 @@ export function MoreWorkItem({
   category,
   description,
   slug,
+  website,
 }: MoreWorkItemProps) {
   const reduceMotion = useReducedMotion() ?? false;
-  const href = `/work/${slug}`;
+  const href = website;
 
   return (
     <article>
-      <Link
+      <a
         href={href}
+        target="_blank"
+        rel="noopener noreferrer"
         className="group block border-b border-[var(--color-border)] px-0 py-7 transition-colors duration-300 ease-out hover:border-[color:rgba(17,17,17,0.14)] hover:bg-[rgba(17,17,17,0.02)] focus-visible:border-[color:rgba(17,17,17,0.14)] focus-visible:bg-[rgba(17,17,17,0.02)] focus-visible:outline-none md:py-9"
       >
         <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 gap-y-4 md:grid-cols-[minmax(0,1.1fr)_minmax(280px,0.9fr)_auto] md:items-start lg:grid-cols-[minmax(0,1.1fr)_minmax(340px,0.9fr)_auto]">
@@ -58,7 +61,7 @@ export function MoreWorkItem({
             </p>
           </div>
         </div>
-      </Link>
+      </a>
     </article>
   );
 }

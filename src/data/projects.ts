@@ -19,7 +19,7 @@ export type ProjectGalleryBlock = {
 
 export type ProjectData = {
   slug: "harpa" | "epli" | "skagi" | "heilsuvera" | "distica" | "velvera";
-  number: string;
+
   title: string;
   category: string;
   description: string;
@@ -37,7 +37,7 @@ export type ProjectData = {
 export const projects: ProjectData[] = [
   {
     slug: "harpa",
-    number: "01",
+
     title: "Harpa",
     category: "Cultural platform · Web",
     description:
@@ -83,7 +83,7 @@ export const projects: ProjectData[] = [
   },
   {
     slug: "epli",
-    number: "02",
+
     title: "Epli",
     category: "E-commerce · Web",
     description:
@@ -110,7 +110,7 @@ export const projects: ProjectData[] = [
   },
   {
     slug: "skagi",
-    number: "03",
+
     title: "Skagi",
     category: "Financial platform · Web",
     description:
@@ -174,7 +174,7 @@ export const projects: ProjectData[] = [
   },
   {
     slug: "heilsuvera",
-    number: "04",
+
     title: "Heilsuvera",
     category: "Interactive health tools · Web",
     description:
@@ -236,7 +236,7 @@ export const projects: ProjectData[] = [
   },
   {
     slug: "distica",
-    number: "05",
+
     title: "Distica",
     category: "Healthcare / E-commerce · Web",
     description:
@@ -259,7 +259,7 @@ export const projects: ProjectData[] = [
   },
   {
     slug: "velvera",
-    number: "06",
+
     title: "Velvera",
     category: "E-commerce · Web",
     description: "Beauty and wellness retail experience.",
