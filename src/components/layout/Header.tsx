@@ -55,17 +55,6 @@ export function Header() {
             </ul>
           </nav>
 
-          <button
-            type="button"
-            aria-label="Open menu"
-            className="inline-flex h-10 w-10 items-center justify-center text-[var(--color-text)] md:hidden"
-          >
-            <span className="sr-only">Open menu</span>
-            <span className="flex w-[18px] flex-col gap-[4px]">
-              <span className="h-px w-full bg-current" />
-              <span className="h-px w-full bg-current" />
-            </span>
-          </button>
         </div>
       </Container>
     </header>
