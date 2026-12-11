@@ -28,7 +28,7 @@ function fadeUp(delay = 0, reduceMotion = false) {
 
 const meta = [
   { label: "Based in", value: "Reykjavík, Iceland" },
-  { label: "Focus", value: "Frontend / Creative development" },
+  { label: "Focus", value: "Product engineering / Frontend" },
 ] as const;
 
 export function Hero() {
@@ -55,10 +55,10 @@ export function Hero() {
             </motion.h1>
 
             <motion.p
-              className="mt-8 max-w-[18ch] text-[clamp(1.4rem,2.2vw,2.2rem)] leading-[1.08] tracking-[-0.03em] text-[var(--color-text)] md:mt-12"
+              className="mt-8 max-w-[26ch] text-[clamp(1.4rem,2.2vw,2.2rem)] leading-[1.08] tracking-[-0.03em] text-[var(--color-text)] md:mt-12"
               {...fadeUp(0.08, reduceMotion)}
             >
-              Creative frontend developer building thoughtful digital experiences.
+              Product engineer turning APIs, CMS content and live data into clear interfaces.
             </motion.p>
           </div>
 
