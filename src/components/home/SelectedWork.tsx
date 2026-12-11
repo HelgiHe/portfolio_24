@@ -14,18 +14,12 @@ export function SelectedWork() {
       className="pb-16 pt-8 md:pb-24 md:pt-10 lg:pb-28 lg:pt-14"
     >
       <Container>
-        <div className="flex items-baseline justify-between pt-6 md:pt-8 lg:pt-10">
+        <div className="pt-6 md:pt-8 lg:pt-10">
           <p
             id="selected-work-heading"
             className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--color-text-secondary)]"
           >
             Selected Work
-          </p>
-          <p
-            aria-hidden="true"
-            className="font-mono text-[11px] tracking-[0.06em] text-[var(--color-text-muted)]"
-          >
-            ({String(featuredProjects.length).padStart(2, "0")})
           </p>
         </div>
 
@@ -33,7 +27,6 @@ export function SelectedWork() {
           {featuredProjects.map((project, i) => (
             <ProjectFeature
               key={project.slug}
-              index={i + 1}
               title={project.title}
               category={project.category}
               description={project.description}

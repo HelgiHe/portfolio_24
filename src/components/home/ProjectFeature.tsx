@@ -4,7 +4,6 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 
 type ProjectFeatureProps = {
-  index: number;
   title: string;
   category: string;
   description: string;
@@ -41,7 +40,6 @@ function fadeUp(delay = 0, reduceMotion = false) {
 }
 
 export function ProjectFeature({
-  index,
   title,
   category,
   description,
@@ -60,18 +58,10 @@ export function ProjectFeature({
         className="flex flex-col gap-y-3 md:flex-row md:items-end md:justify-between md:gap-x-8"
         {...fadeUp(0.05, reduceMotion)}
       >
-        <div className="flex items-start gap-4 md:gap-6">
-          <span
-            aria-hidden="true"
-            className="mt-[0.7em] font-mono text-[11px] tracking-[0.06em] text-accent md:mt-[1.1em] md:text-[12px]"
-          >
-            {String(index).padStart(2, "0")}
-          </span>
-          <h2 className="text-[clamp(2.75rem,7vw,7rem)] font-medium leading-[0.9] tracking-[-0.06em] text-[var(--color-text)]">
-            {title}
-          </h2>
-        </div>
-        <p className="pl-[calc(11px+1rem)] font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--color-text-secondary)] md:pb-2 md:pl-0 md:text-[12px]">
+        <h2 className="text-[clamp(2.75rem,7vw,7rem)] font-medium leading-[0.9] tracking-[-0.06em] text-[var(--color-text)]">
+          {title}
+        </h2>
+        <p className="font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--color-text-secondary)] md:pb-2 md:text-[12px]">
           {category}
         </p>
       </motion.header>
