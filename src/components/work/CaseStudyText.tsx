@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -13,7 +13,7 @@ export function CaseStudyText({ label, text }: CaseStudyTextProps) {
   const reduceMotion = useReducedMotion() ?? false;
 
   return (
-    <motion.section
+    <m.section
       className="grid grid-cols-1 gap-y-4 py-12 md:py-16 lg:grid-cols-12 lg:gap-x-12 xl:gap-x-16"
       initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -32,6 +32,6 @@ export function CaseStudyText({ label, text }: CaseStudyTextProps) {
           {text}
         </p>
       </div>
-    </motion.section>
+    </m.section>
   );
 }

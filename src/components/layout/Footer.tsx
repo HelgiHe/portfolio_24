@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { Container } from "./Container";
 
 const CONTACT_EMAIL = "helgihel@gmail.com";
@@ -39,14 +39,14 @@ export function Footer() {
     >
       <Container>
         <div className="pb-16 pt-20 md:pb-20 md:pt-28 lg:pt-36">
-          <motion.p
+          <m.p
             className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--color-ink-muted)]"
             {...fadeUp(0, reduceMotion, 12)}
           >
             Get in touch
-          </motion.p>
+          </m.p>
 
-          <motion.a
+          <m.a
             href={`mailto:${CONTACT_EMAIL}`}
             className="group mt-6 flex items-start justify-between gap-4 break-words text-[clamp(1.9rem,7.2vw,7.5rem)] font-medium leading-[0.95] tracking-[-0.055em] transition-colors duration-300 ease-out hover:text-accent focus-visible:text-accent focus-visible:outline-none md:mt-8"
             {...fadeUp(0.08, reduceMotion, 16)}
@@ -58,7 +58,7 @@ export function Footer() {
             >
               ↗
             </span>
-          </motion.a>
+          </m.a>
         </div>
 
         <div className="flex flex-col gap-4 border-t border-[rgba(242,240,235,0.16)] py-6 font-mono text-[11px] uppercase leading-[1.5] tracking-[0.04em] text-[var(--color-ink-muted)] md:flex-row md:items-center md:justify-between md:py-7 md:text-[12px]">

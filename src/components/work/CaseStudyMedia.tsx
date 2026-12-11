@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import cn from "classnames";
 import type { ProjectGalleryBlock } from "@/data/projects";
 
@@ -35,7 +35,7 @@ export function CaseStudyMedia({ block }: CaseStudyMediaProps) {
     block.surface === "elevated" ? "bg-[var(--color-bg-elevated)]" : "bg-transparent";
 
   return (
-    <motion.section
+    <m.section
       className={cn("py-6 md:py-8", surfaceClass)}
       initial={reduceMotion ? { opacity: 1 } : { opacity: 0.88, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -118,6 +118,6 @@ export function CaseStudyMedia({ block }: CaseStudyMediaProps) {
           ))}
         </div>
       )}
-    </motion.section>
+    </m.section>
   );
 }

@@ -55,6 +55,35 @@ a {
   }
 }
 
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Transform-only so the heading (LCP element) is visible from first paint. */
+@keyframes rise {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) both;
+}
+
+.animate-rise {
+  animation: rise 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 .pulse-ring {
   animation: pulse-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }

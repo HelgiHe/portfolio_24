@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { Container } from "@/components/layout/Container";
@@ -84,16 +84,16 @@ export default function AboutPage() {
           <Container>
             <div className="grid grid-cols-1 gap-y-8 pb-20 md:pb-24 lg:grid-cols-12 lg:gap-x-12 lg:pb-28 xl:gap-x-16 xl:pb-32">
               <div className="lg:col-span-8 xl:col-span-8">
-                <motion.p
+                <m.p
                   className="text-[11px] uppercase tracking-[0.08em] text-[var(--color-text-secondary)]"
                   initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={reduceMotion ? { duration: 0 } : { duration: 0.64, ease }}
                 >
                   About
-                </motion.p>
+                </m.p>
 
-                <motion.h1
+                <m.h1
                   id="about-heading"
                   className="mt-4 max-w-[10ch] text-[clamp(3.75rem,8vw,8rem)] font-medium leading-[0.9] tracking-[-0.055em] text-[var(--color-text)]"
                   initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
@@ -101,14 +101,14 @@ export default function AboutPage() {
                   transition={reduceMotion ? { duration: 0 } : { duration: 0.72, delay: 0.04, ease }}
                 >
                   From API to interface.
-                </motion.h1>
+                </m.h1>
               </div>
             </div>
           </Container>
         </section>
 
         <Container>
-          <motion.section
+          <m.section
             className="border-t border-[var(--color-border)] py-14 md:py-18 lg:py-22"
             {...fadeUp(0.08, reduceMotion, 14)}
           >
@@ -118,9 +118,9 @@ export default function AboutPage() {
             <p className="mt-6 max-w-[60rem] text-[clamp(1.6rem,3vw,3rem)] leading-[1.18] tracking-[-0.03em] text-[var(--color-text)]">
               My work spans cultural platforms, e-commerce, financial interfaces and public health tools. The common thread is a frontend that does more than present: connecting external APIs, making content easy for editors to manage, and turning live data into something clear.
             </p>
-          </motion.section>
+          </m.section>
 
-          <motion.section
+          <m.section
             className="grid grid-cols-1 gap-y-4 border-t border-[var(--color-border)] py-14 md:py-16 lg:grid-cols-12 lg:gap-x-12 xl:gap-x-16"
             {...fadeUp(0, reduceMotion, 14)}
           >
@@ -137,9 +137,9 @@ export default function AboutPage() {
                 In practice that has meant a custom Gatsby source for Harpa&apos;s ticketing API, live market data and charts for Skagi, and configurable assessments driven from Umbraco for Heilsuvera.
               </p>
             </div>
-          </motion.section>
+          </m.section>
 
-          <motion.section
+          <m.section
             className="border-t border-[var(--color-border)] py-14 md:py-16"
             {...fadeUp(0, reduceMotion, 14)}
           >
@@ -168,9 +168,9 @@ export default function AboutPage() {
                 </div>
               </div>
             </div>
-          </motion.section>
+          </m.section>
 
-          <motion.section
+          <m.section
             className="grid grid-cols-1 gap-y-4 border-t border-[var(--color-border)] py-14 md:py-16 lg:grid-cols-12 lg:gap-x-12 xl:gap-x-16"
             {...fadeUp(0, reduceMotion, 14)}
           >
@@ -186,9 +186,9 @@ export default function AboutPage() {
                 ))}
               </div>
             </div>
-          </motion.section>
+          </m.section>
 
-          <motion.section
+          <m.section
             className="grid grid-cols-1 gap-y-4 border-t border-[var(--color-border)] py-14 md:py-16 lg:grid-cols-12 lg:gap-x-12 xl:gap-x-16"
             {...fadeUp(0, reduceMotion, 14)}
           >
@@ -200,7 +200,7 @@ export default function AboutPage() {
                 I enjoy work that sits between product development and practical engineering, where the interface is only the visible part.
               </p>
             </div>
-          </motion.section>
+          </m.section>
         </Container>
       </main>
       <Footer />
