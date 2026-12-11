@@ -4,8 +4,9 @@ import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Helgi Helgason",
-  description: "Creative frontend developer portfolio",
+  title: "Helgi Helgason — Product engineer",
+  description:
+    "Product engineer in Reykjavík building web platforms for healthcare, finance, culture and commerce.",
 };
 
 type RootLayoutProps = {
