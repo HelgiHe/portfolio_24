@@ -24,6 +24,10 @@ export type ProjectData = {
   category: string;
   description: string;
   externalLink?: string;
+  /** Shown as a large feature on the homepage; otherwise listed under More Work. */
+  featured?: boolean;
+  /** One-line blurb for the More Work list. */
+  summary?: string;
   role?: string[];
   technologies?: string[];
   cms?: string[];
@@ -43,10 +47,11 @@ export const projects: ProjectData[] = [
     description:
       "Frontend development for Harpa, one of Reykjavík’s most iconic cultural landmarks. Built a fast, highly interactive digital experience alongside a custom Gatsby integration with the Tix API, automating event data and simplifying content management.",
     externalLink: "https://www.harpa.is",
+    featured: true,
     role: ["Frontend development"],
     technologies: ["GatsbyJS", "TypeScript", "Tailwind CSS", "Contentful"],
     heroImage: {
-      src: "/harpa_new.png",
+      src: "/harpa_new.webp",
       alt: "Harpa cultural platform shown on a laptop in a wide editorial composition.",
       aspect: "landscape",
       position: "object-center",
@@ -72,7 +77,7 @@ export const projects: ProjectData[] = [
         type: "full",
         items: [
           {
-            src: "/harpa.jpeg",
+            src: "/harpa.webp",
             alt: "Harpa website interface displayed in a wide architectural crop.",
             aspect: "landscape",
             position: "object-center",
@@ -88,8 +93,10 @@ export const projects: ProjectData[] = [
     category: "E-commerce · Web",
     description:
       "Frontend development for Epli’s e-commerce experience, creating a polished and responsive storefront across Apple’s product ecosystem. The platform brings together product discovery, promotions, services and commerce in a clear, highly visual shopping experience.",
+    externalLink: "https://www.epli.is",
+    featured: true,
     heroImage: {
-      src: "/epli.png",
+      src: "/epli.webp",
       alt: "Epli storefront experience featuring Apple products in a clean retail composition.",
       aspect: "landscape",
       position: "object-center",
@@ -116,6 +123,7 @@ export const projects: ProjectData[] = [
     description:
       "Frontend development for Skagi’s digital platform, combining a modern content experience with live financial data. Integrated with Keldan to transform up-to-date market information into clear, interactive data visualizations.",
     externalLink: "https://www.skagi.is",
+    featured: true,
     role: ["Frontend development"],
     technologies: [
       "Next.js",
@@ -126,7 +134,7 @@ export const projects: ProjectData[] = [
       "Recharts",
     ],
     heroImage: {
-      src: "/skagi_new.png",
+      src: "/skagi_new.webp",
       alt: "Skagi financial platform interface with charts and live market information.",
       aspect: "landscape",
       position: "object-center",
@@ -151,7 +159,7 @@ export const projects: ProjectData[] = [
         type: "full",
         items: [
           {
-            src: "/skagi_1.jpeg",
+            src: "/skagi_1.webp",
             alt: "Skagi website shown with market data and financial interface details.",
             aspect: "landscape",
             position: "object-center",
@@ -162,7 +170,7 @@ export const projects: ProjectData[] = [
         type: "full",
         items: [
           {
-            src: "/skagi.jpeg",
+            src: "/skagi.webp",
             alt: "Skagi digital platform with chart-focused financial user interface.",
             aspect: "landscape",
             position: "object-center",
@@ -179,11 +187,14 @@ export const projects: ProjectData[] = [
     category: "Interactive health tools · Web",
     description:
       "Development of interactive health tools for Iceland’s public health platform, including configurable health assessments and calculators for blood pressure, BMI and other health metrics.",
+    externalLink: "https://www.heilsuvera.is/heilsuheimur/",
+    summary:
+      "Assessments, calculators and configurable health experiences.",
     role: ["Frontend development"],
     cms: ["Umbraco"],
     compact: true,
     heroImage: {
-      src: "/healthtest.png",
+      src: "/healthtest.webp",
       alt: "Heilsuvera configurable health assessment interface.",
       aspect: "landscape",
       position: "object-top",
@@ -209,21 +220,21 @@ export const projects: ProjectData[] = [
         type: "tool-composition",
         items: [
           {
-            src: "/healthtest.png",
+            src: "/healthtest.webp",
             alt: "Heilsuvera configurable health assessment with questions and guided form flow.",
             aspect: "landscape",
             position: "object-top",
             caption: "Configurable health assessment",
           },
           {
-            src: "/blood_calc.png",
+            src: "/blood_calc.webp",
             alt: "Heilsuvera blood pressure calculator interface with user input fields.",
             aspect: "portrait",
             position: "object-top",
             caption: "Blood pressure calculator",
           },
           {
-            src: "/bmi.png",
+            src: "/bmi.webp",
             alt: "Heilsuvera BMI calculator interface showing a focused calculator layout.",
             aspect: "portrait",
             position: "object-top",
@@ -241,9 +252,11 @@ export const projects: ProjectData[] = [
     category: "Healthcare / E-commerce · Web",
     description:
       "Digital commerce platform for Iceland's healthcare sector.",
+    externalLink: "https://www.distica.is",
+    summary: "Digital commerce platform for Iceland's healthcare sector.",
     compact: true,
     heroImage: {
-      src: "/distica.png",
+      src: "/distica.webp",
       alt: "Distica healthcare commerce interface in a focused editorial crop.",
       aspect: "landscape",
       position: "object-top",
@@ -263,9 +276,11 @@ export const projects: ProjectData[] = [
     title: "Velvera",
     category: "E-commerce · Web",
     description: "Beauty and wellness retail experience.",
+    externalLink: "https://www.velvera.is",
+    summary: "Beauty and wellness retail experience.",
     compact: true,
     heroImage: {
-      src: "/velvera.png",
+      src: "/velvera.webp",
       alt: "Velvera beauty and wellness storefront presented in a clean editorial crop.",
       aspect: "landscape",
       position: "object-top",

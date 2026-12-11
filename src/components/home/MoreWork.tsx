@@ -1,31 +1,12 @@
 import { Container } from "@/components/layout/Container";
+import { projects } from "@/data/projects";
 import { MoreWorkItem } from "./MoreWorkItem";
 
-const moreWorkProjects = [
-  {
-    title: "Heilsuvera",
-    slug: "heilsuvera",
-    website: "https://www.heilsuvera.is/heilsuheimur/",
-    category: "Interactive health tools · Web",
-    description:
-      "Assessments, calculators and configurable health experiences.",
-  },
-  {
-    title: "Distica",
-    slug: "distica",
-    website: "https://www.distica.is",
-    category: "Healthcare / E-commerce · Web",
-    description:
-      "Digital commerce platform for Iceland's healthcare sector.",
-  },
-  {
-    title: "Velvera",
-    slug: "velvera",
-    website: "https://www.velvera.is",
-    category: "E-commerce · Web",
-    description: "Beauty and wellness retail experience.",
-  },
-] as const;
+const moreWorkProjects = projects.filter(
+  (project) => !project.featured && project.externalLink,
+);
+
+const featuredCount = projects.filter((project) => project.featured).length;
 
 export function MoreWork() {
   return (
@@ -45,7 +26,14 @@ export function MoreWork() {
 
         <div className="mt-8 border-t border-[var(--color-border)] md:mt-10">
           {moreWorkProjects.map((project, i) => (
-            <MoreWorkItem key={project.slug} index={i + 4} {...project} />
+            <MoreWorkItem
+              key={project.slug}
+              index={featuredCount + i + 1}
+              title={project.title}
+              category={project.category}
+              description={project.summary ?? project.description}
+              website={project.externalLink!}
+            />
           ))}
         </div>
       </Container>
