@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 
 type MoreWorkItemProps = {
   title: string;
@@ -34,16 +34,16 @@ export function MoreWorkItem({
         />
 
         <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 gap-y-4 md:grid-cols-[minmax(0,1.1fr)_minmax(280px,0.9fr)_auto] md:items-start lg:grid-cols-[minmax(0,1.1fr)_minmax(340px,0.9fr)_auto]">
-          <motion.div
+          <m.div
             className="min-w-0"
             whileHover={reduceMotion ? undefined : { x: 4 }}
             whileFocus={reduceMotion ? undefined : { x: 4 }}
             transition={{ duration: 0.3, ease }}
           >
-            <h3 className="text-[clamp(2rem,3.4vw,3.5rem)] font-medium leading-[0.94] tracking-[-0.05em] text-[var(--color-text)]">
+            <h2 className="text-[clamp(2rem,3.4vw,3.5rem)] font-medium leading-[0.94] tracking-[-0.05em] text-[var(--color-text)]">
               {title}
-            </h3>
-          </motion.div>
+            </h2>
+          </m.div>
 
           <span
             aria-hidden="true"
@@ -51,6 +51,7 @@ export function MoreWorkItem({
           >
             ↗
           </span>
+          <span className="sr-only">(opens in a new tab)</span>
 
           <div className="col-span-2 md:col-span-1 md:col-start-2 md:row-start-1">
             <p className="font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--color-text-secondary)] md:text-[12px]">

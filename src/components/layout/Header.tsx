@@ -20,7 +20,7 @@ export function Header() {
         <div className="flex h-[70px] items-center justify-between md:h-[86px]">
           <Link
             href={homeHref}
-            aria-label="Helgi Helgason, home"
+            aria-label="HH. Helgi Helgason, home"
             className="text-[0.95rem] font-medium uppercase tracking-[-0.04em] text-[var(--color-text)]"
           >
             HH<span className="text-accent">.</span>
