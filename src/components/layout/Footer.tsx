@@ -33,63 +33,50 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer id="contact" className="pb-8 pt-6 md:pb-10 md:pt-8 lg:pb-12 lg:pt-10">
+    <footer
+      id="contact"
+      className="bg-[var(--color-ink)] text-[var(--color-paper)]"
+    >
       <Container>
-        <div className="border-t border-[var(--color-border)]">
-          <div className="grid grid-cols-1 gap-y-10 pb-20 pt-18 md:gap-y-14 md:pb-24 md:pt-24 lg:grid-cols-12 lg:gap-x-10 lg:pb-28 lg:pt-28 xl:gap-x-16 xl:pb-32 xl:pt-32">
-            <motion.div
-              className="lg:col-span-8 xl:col-span-8"
-              {...fadeUp(0, reduceMotion, 16)}
+        <div className="pb-16 pt-20 md:pb-20 md:pt-28 lg:pt-36">
+          <motion.p
+            className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--color-ink-muted)]"
+            {...fadeUp(0, reduceMotion, 12)}
+          >
+            Get in touch
+          </motion.p>
+
+          <motion.a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className="group mt-6 flex items-start justify-between gap-4 break-words text-[clamp(1.9rem,7.2vw,7.5rem)] font-medium leading-[0.95] tracking-[-0.055em] transition-colors duration-300 ease-out hover:text-accent focus-visible:text-accent focus-visible:outline-none md:mt-8"
+            {...fadeUp(0.08, reduceMotion, 16)}
+          >
+            <span className="min-w-0 [overflow-wrap:anywhere]">{CONTACT_EMAIL}</span>
+            <span
+              aria-hidden="true"
+              className="inline-block shrink-0 text-[0.7em] leading-[1.1] transition-transform duration-300 ease-out group-hover:-translate-y-[4px] group-hover:translate-x-[4px]"
             >
+              ↗
+            </span>
+          </motion.a>
+        </div>
 
-            </motion.div>
-
-            <motion.div
-              className="lg:col-span-4 lg:self-end xl:col-span-4 xl:pb-4"
-              {...fadeUp(0.08, reduceMotion, 12)}
+        <div className="flex flex-col gap-4 border-t border-[rgba(242,240,235,0.16)] py-6 font-mono text-[11px] uppercase leading-[1.5] tracking-[0.04em] text-[var(--color-ink-muted)] md:flex-row md:items-center md:justify-between md:py-7 md:text-[12px]">
+          <p>
+            Reykjavík, Iceland <span className="mx-2 text-accent">/</span> © {currentYear}
+          </p>
+          <a
+            href="#top"
+            className="group inline-flex items-center gap-1 self-start transition-colors duration-300 ease-out hover:text-[var(--color-paper)] focus-visible:text-[var(--color-paper)] focus-visible:outline-none"
+          >
+            <span>Back to top</span>
+            <span
+              aria-hidden="true"
+              className="inline-block transition-transform duration-300 ease-out group-hover:-translate-y-[2px]"
             >
-
-              <a
-                href={`mailto:${CONTACT_EMAIL}`}
-                className="group mt-8 inline-flex max-w-full items-end justify-between gap-4 border-b border-[var(--color-text)] pb-2 text-[clamp(1.25rem,2vw,1.75rem)] leading-[1.1] tracking-[-0.03em] text-[var(--color-text)] transition-colors duration-300 ease-out hover:border-[color:rgba(17,17,17,0.7)] focus-visible:border-[color:rgba(17,17,17,0.7)] focus-visible:outline-none"
-              >
-                <span>Contact</span>
-                <motion.span
-                  aria-hidden="true"
-                  className="inline-block shrink-0 text-[0.95em]"
-                  whileHover={reduceMotion ? undefined : { x: 3, y: -2 }}
-                  whileFocus={reduceMotion ? undefined : { x: 3, y: -2 }}
-                  transition={{ duration: 0.28, ease }}
-                >
-                  ↗
-                </motion.span>
-              </a>
-            </motion.div>
-          </div>
-
-          <div className="border-t border-[var(--color-border)] py-6 md:py-7">
-            <div className="flex flex-col gap-4 text-[11px] leading-[1.5] text-[var(--color-text-muted)] md:flex-row md:items-center md:justify-between md:text-[12px]">
-
-              <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-8">
-                <p>Reykjavík, Iceland</p>
-                <a
-                  href="#top"
-                  className="group inline-flex items-center gap-1 self-start text-[var(--color-text-secondary)] transition-colors duration-300 ease-out hover:text-[var(--color-text)] focus-visible:text-[var(--color-text)] focus-visible:outline-none"
-                >
-                  <span>Back to top</span>
-                  <motion.span
-                    aria-hidden="true"
-                    className="inline-block"
-                    whileHover={reduceMotion ? undefined : { y: -2 }}
-                    whileFocus={reduceMotion ? undefined : { y: -2 }}
-                    transition={{ duration: 0.26, ease }}
-                  >
-                    ↑
-                  </motion.span>
-                </a>
-              </div>
-            </div>
-          </div>
+              ↑
+            </span>
+          </a>
         </div>
       </Container>
     </footer>
