@@ -100,7 +100,7 @@ export default function AboutPage() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={reduceMotion ? { duration: 0 } : { duration: 0.72, delay: 0.04, ease }}
                 >
-                  Where design and engineering meet.
+                  From API to interface.
                 </motion.h1>
               </div>
             </div>
@@ -113,10 +113,10 @@ export default function AboutPage() {
             {...fadeUp(0.08, reduceMotion, 14)}
           >
             <p className="max-w-[60rem] text-[clamp(1.6rem,3vw,3rem)] leading-[1.18] tracking-[-0.03em] text-[var(--color-text)]">
-              I&apos;m a frontend developer based in Reykjavík, Iceland, building digital products and websites where design and engineering meet.
+              I&apos;m a product engineer based in Reykjavík, Iceland, building web platforms where real data, content management and interface design have to work as one.
             </p>
             <p className="mt-6 max-w-[60rem] text-[clamp(1.6rem,3vw,3rem)] leading-[1.18] tracking-[-0.03em] text-[var(--color-text)]">
-              My work ranges from cultural platforms and e-commerce to financial interfaces and interactive public services. I enjoy working on projects where the frontend is more than presentation — where thoughtful interaction, real data and external systems all need to come together in a clear experience.
+              My work spans cultural platforms, e-commerce, financial interfaces and public health tools. The common thread is a frontend that does more than present: connecting external APIs, making content easy for editors to manage, and turning live data into something clear.
             </p>
           </motion.section>
 
@@ -131,10 +131,10 @@ export default function AboutPage() {
             </div>
             <div className="lg:col-span-7 xl:col-span-6">
               <p className="max-w-[42rem] text-[17px] leading-[1.6] tracking-[-0.015em] text-[var(--color-text-secondary)] md:text-[19px]">
-                I care about the details that make an interface feel right: clear information, responsive interaction, subtle motion and strong performance.
+                I work close to both design and implementation, and I care about what happens around the interface too: how content is managed, how data moves through a product, and how it behaves on real devices.
               </p>
               <p className="mt-6 max-w-[42rem] text-[17px] leading-[1.6] tracking-[-0.015em] text-[var(--color-text-secondary)] md:text-[19px]">
-                I like working close to both design and implementation, translating visual ideas into interfaces that hold up in real use. That often means thinking beyond individual components, how content is managed, how data moves through a product, and how an experience behaves across different devices.
+                In practice that has meant a custom Gatsby source for Harpa&apos;s ticketing API, live market data and charts for Skagi, and configurable assessments driven from Umbraco for Heilsuvera.
               </p>
             </div>
           </motion.section>
@@ -197,7 +197,7 @@ export default function AboutPage() {
                 Based in Reykjavík, Iceland.
               </p>
               <p className="mt-4 max-w-[40rem] text-[17px] leading-[1.6] tracking-[-0.015em] text-[var(--color-text-secondary)] md:text-[19px]">
-                I enjoy building things that sit somewhere between product development, creative frontend and practical engineering.
+                I enjoy work that sits between product development and practical engineering, where the interface is only the visible part.
               </p>
             </div>
           </motion.section>
