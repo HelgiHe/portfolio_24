@@ -3,60 +3,69 @@
 import { motion, useReducedMotion } from "framer-motion";
 
 type MoreWorkItemProps = {
+  index: number;
   title: string;
   category: string;
   description: string;
-  slug: string;
   website: string;
 };
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function MoreWorkItem({
+  index,
   title,
   category,
   description,
-  slug,
   website,
 }: MoreWorkItemProps) {
   const reduceMotion = useReducedMotion() ?? false;
-  const href = website;
 
   return (
     <article>
       <a
-        href={href}
+        href={website}
         target="_blank"
         rel="noopener noreferrer"
-        className="group block border-b border-[var(--color-border)] px-0 py-7 transition-colors duration-300 ease-out hover:border-[color:rgba(17,17,17,0.14)] hover:bg-[rgba(17,17,17,0.02)] focus-visible:border-[color:rgba(17,17,17,0.14)] focus-visible:bg-[rgba(17,17,17,0.02)] focus-visible:outline-none md:py-9"
+        className="group relative block border-b border-[var(--color-border)] py-7 focus-visible:outline-none md:py-9"
       >
-        <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 gap-y-4 md:grid-cols-[minmax(0,1.1fr)_minmax(280px,0.9fr)_auto] md:items-start lg:grid-cols-[minmax(0,1.1fr)_minmax(340px,0.9fr)_auto]">
+        {/* Accent hairline that sweeps in on hover / focus */}
+        <span
+          aria-hidden="true"
+          className="absolute -bottom-px left-0 h-px w-full origin-left scale-x-0 bg-accent transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100"
+        />
+
+        <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] gap-x-4 gap-y-4 md:grid-cols-[3rem_minmax(0,1.1fr)_minmax(280px,0.9fr)_auto] md:items-start md:gap-x-6 lg:grid-cols-[4rem_minmax(0,1.1fr)_minmax(340px,0.9fr)_auto]">
+          <span
+            aria-hidden="true"
+            className="pt-[0.9em] font-mono text-[11px] tracking-[0.06em] text-[var(--color-text-muted)] transition-colors duration-300 group-hover:text-accent group-focus-visible:text-accent md:pt-[1.1em] md:text-[12px]"
+          >
+            {String(index).padStart(2, "0")}
+          </span>
+
           <motion.div
             className="min-w-0"
-            whileHover={reduceMotion ? undefined : { x: 3 }}
-            whileFocus={reduceMotion ? undefined : { x: 3 }}
+            whileHover={reduceMotion ? undefined : { x: 4 }}
+            whileFocus={reduceMotion ? undefined : { x: 4 }}
             transition={{ duration: 0.3, ease }}
           >
-            <h3 className="text-[clamp(2rem,3vw,3rem)] font-medium leading-[0.94] tracking-[-0.05em] text-[var(--color-text)]">
+            <h3 className="text-[clamp(2rem,3.4vw,3.5rem)] font-medium leading-[0.94] tracking-[-0.05em] text-[var(--color-text)]">
               {title}
             </h3>
           </motion.div>
 
-          <motion.span
+          <span
             aria-hidden="true"
-            className="justify-self-end text-[18px] leading-none text-[var(--color-text)] md:col-start-3 md:row-start-1 md:self-start"
-            whileHover={reduceMotion ? undefined : { x: 3, y: -2 }}
-            whileFocus={reduceMotion ? undefined : { x: 3, y: -2 }}
-            transition={{ duration: 0.3, ease }}
+            className="flex h-8 w-8 items-center justify-center justify-self-end rounded-full border border-[var(--color-border)] text-[15px] leading-none text-[var(--color-text)] transition-colors duration-300 ease-out group-hover:border-accent group-hover:bg-accent group-hover:text-[var(--color-paper)] group-focus-visible:border-accent group-focus-visible:bg-accent group-focus-visible:text-[var(--color-paper)] md:col-start-4 md:row-start-1"
           >
             ↗
-          </motion.span>
+          </span>
 
-          <div className="col-span-2 md:col-span-1 md:col-start-2 md:row-start-1">
-            <p className="text-[13px] leading-[1.45] text-[var(--color-text-secondary)] md:text-[14px]">
+          <div className="col-span-3 md:col-span-1 md:col-start-3 md:row-start-1">
+            <p className="font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--color-text-secondary)] md:text-[12px]">
               {category}
             </p>
-            <p className="mt-3 max-w-[35ch] text-[13px] leading-[1.55] text-[var(--color-text-muted)] md:text-[14px]">
+            <p className="mt-3 max-w-[35ch] text-[14px] leading-[1.55] text-[var(--color-text-muted)] md:text-[15px]">
               {description}
             </p>
           </div>

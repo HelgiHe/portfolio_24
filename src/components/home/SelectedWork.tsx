@@ -1,4 +1,5 @@
 import { Container } from "@/components/layout/Container";
+import { getProject } from "@/data/projects";
 import { ProjectFeature } from "./ProjectFeature";
 
 const featuredProjects = [
@@ -26,7 +27,6 @@ const featuredProjects = [
     image: "/epli.png",
     imageAlt:
       "Epli e-commerce storefront with Apple products presented in a wide editorial layout.",
-    reverse: true,
     imagePosition: "object-center",
   },
   {
@@ -49,21 +49,32 @@ export function SelectedWork() {
     <section
       id="work"
       aria-labelledby="selected-work-heading"
-      className="pb-24 pt-8 md:pb-32 md:pt-10 lg:pb-40 lg:pt-14"
+      className="pb-16 pt-8 md:pb-24 md:pt-10 lg:pb-28 lg:pt-14"
     >
       <Container>
-        <div className="border-t border-[var(--color-border)] pt-6 md:pt-8 lg:pt-10">
+        <div className="flex items-baseline justify-between pt-6 md:pt-8 lg:pt-10">
           <p
             id="selected-work-heading"
-            className="text-[11px] uppercase tracking-[0.08em] text-[var(--color-text-secondary)]"
+            className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--color-text-secondary)]"
           >
             Selected Work
+          </p>
+          <p
+            aria-hidden="true"
+            className="font-mono text-[11px] tracking-[0.06em] text-[var(--color-text-muted)]"
+          >
+            (03)
           </p>
         </div>
 
         <div className="mt-2 md:mt-4">
-          {featuredProjects.map((project) => (
-            <ProjectFeature key={project.slug} {...project} />
+          {featuredProjects.map(({ slug, ...project }, i) => (
+            <ProjectFeature
+              key={slug}
+              index={i + 1}
+              tags={getProject(slug)?.technologies}
+              {...project}
+            />
           ))}
         </div>
       </Container>

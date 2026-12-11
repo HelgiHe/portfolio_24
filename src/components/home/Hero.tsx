@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { Container } from "../layout/Container";
+import { LocalTime } from "./LocalTime";
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -25,6 +26,11 @@ function fadeUp(delay = 0, reduceMotion = false) {
   };
 }
 
+const meta = [
+  { label: "Based in", value: "Reykjavík, Iceland" },
+  { label: "Focus", value: "Frontend / Creative development" },
+] as const;
+
 export function Hero() {
   const reduceMotion = useReducedMotion() ?? false;
 
@@ -35,35 +41,58 @@ export function Hero() {
       aria-labelledby="hero-heading"
     >
       <Container>
-        <div className="grid min-h-[calc(100svh-70px)] grid-cols-1 gap-y-12 pb-24 pt-10 md:min-h-[calc(88svh-86px)] md:grid-cols-12 md:gap-x-8 md:gap-y-0 md:pb-36 md:pt-14 lg:pb-44 lg:pt-20">
-          <div className="md:col-span-8 lg:col-span-9">
+        <div className="flex min-h-[calc(100svh-70px)] flex-col justify-between pb-8 pt-10 md:min-h-[calc(92svh-86px)] md:pb-10 md:pt-14 lg:pt-20">
+          <div>
             <motion.h1
               id="hero-heading"
-              className="text-[clamp(3.4rem,15vw,5rem)] font-medium uppercase leading-[0.88] tracking-[-0.055em] text-[var(--color-text)] md:text-[clamp(4.5rem,10vw,10rem)] md:leading-[0.86] md:tracking-[-0.06em]"
+              className="text-[clamp(3.4rem,17.5vw,5.5rem)] font-medium uppercase leading-[0.86] tracking-[-0.06em] text-[var(--color-text)] md:text-[clamp(4.5rem,12vw,12rem)] md:leading-[0.84] md:tracking-[-0.065em]"
               {...fadeUp(0, reduceMotion)}
             >
               <span className="block">Helgi</span>
-              <span className="block">Helgason</span>
+              <span className="block">
+                Helgason<span className="text-accent">.</span>
+              </span>
             </motion.h1>
 
             <motion.p
-              className="mt-8 max-w-[16ch] text-[clamp(1.4rem,2.2vw,2.2rem)] leading-[1.08] tracking-[-0.03em] text-[var(--color-text)] md:mt-10"
+              className="mt-8 max-w-[18ch] text-[clamp(1.4rem,2.2vw,2.2rem)] leading-[1.08] tracking-[-0.03em] text-[var(--color-text)] md:mt-12"
               {...fadeUp(0.08, reduceMotion)}
             >
               Creative frontend developer building thoughtful digital experiences.
             </motion.p>
           </div>
 
-          <motion.div
-            className="md:col-span-4 md:self-end md:justify-self-end lg:col-span-3 lg:translate-y-[-1.5rem]"
+          <motion.dl
+            className="mt-16 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-[var(--color-border)] pt-5 font-mono text-[11px] uppercase leading-[1.5] tracking-[0.04em] md:mt-24 md:grid-cols-4 md:text-[12px]"
             {...fadeUp(0.16, reduceMotion)}
           >
-            <div className="space-y-1 text-[13px] leading-[1.55] text-[var(--color-text-muted)] md:text-[14px]">
-              <p>Reykjavík, Iceland</p>
-              <p>Frontend / Creative development</p>
-              <p>2026</p>
+            {meta.map((item) => (
+              <div key={item.label}>
+                <dt className="text-[var(--color-text-muted)]">{item.label}</dt>
+                <dd className="mt-1 text-[var(--color-text)]">{item.value}</dd>
+              </div>
+            ))}
+            <div>
+              <dt className="text-[var(--color-text-muted)]">Local time</dt>
+              <dd className="mt-1 text-[var(--color-text)]">
+                <LocalTime /> GMT
+              </dd>
             </div>
-          </motion.div>
+            <div className="flex items-end justify-start md:justify-end">
+              <a
+                href="#work"
+                className="group inline-flex items-center gap-2 text-[var(--color-text)] transition-colors duration-300 hover:text-accent focus-visible:text-accent focus-visible:outline-none"
+              >
+                <span>Scroll</span>
+                <span
+                  aria-hidden="true"
+                  className="inline-block transition-transform duration-300 ease-out group-hover:translate-y-[3px]"
+                >
+                  ↓
+                </span>
+              </a>
+            </div>
+          </motion.dl>
         </div>
       </Container>
     </section>
