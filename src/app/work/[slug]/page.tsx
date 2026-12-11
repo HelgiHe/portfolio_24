@@ -18,17 +18,18 @@ import {
 } from "../../../data/projects";
 
 type PageProps = {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 };
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
 }
 
-export function generateMetadata({ params }: PageProps): Metadata {
-  const project = getProject(params.slug);
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getProject(slug);
 
   if (!project) {
     return {
@@ -79,8 +80,9 @@ function buildMeta(project: ProjectData): MetaItem[] {
   return items;
 }
 
-export default function ProjectPage({ params }: PageProps) {
-  const project = getProject(params.slug);
+export default async function ProjectPage({ params }: PageProps) {
+  const { slug } = await params;
+  const project = getProject(slug);
 
   if (!project) {
     notFound();
