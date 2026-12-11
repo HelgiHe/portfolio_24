@@ -11,7 +11,8 @@ type CaseStudyMediaProps = {
   block: ProjectGalleryBlock;
 };
 
-function aspectClass(aspect?: "landscape" | "portrait" | "square") {
+function aspectClass(aspect?: "landscape" | "portrait" | "square" | "phone") {
+  if (aspect === "phone") return "aspect-[9/19]";
   if (aspect === "portrait") return "aspect-[4/5]";
   if (aspect === "square") return "aspect-square";
   return "aspect-[16/10] md:aspect-[16/9]";
@@ -91,6 +92,11 @@ export function CaseStudyMedia({ block }: CaseStudyMediaProps) {
           className={cn(
             "grid gap-4 md:gap-6",
             block.type === "two-up" ? "grid-cols-1 md:grid-cols-2" : "grid-cols-1",
+            // Phone screenshots stay narrow and centred instead of being stretched to full width.
+            block.items.every((item) => item.aspect === "phone") &&
+              (block.items.length === 1
+                ? "mx-auto max-w-[20rem]"
+                : "mx-auto max-w-[22rem] md:max-w-[44rem]"),
           )}
         >
           {block.items.map((item) => (
