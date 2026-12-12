@@ -5,12 +5,18 @@ import Link from "next/link";
 import { m, useReducedMotion } from "framer-motion";
 
 type ProjectFeatureProps = {
-  slug: string;
+  /** Internal page the image and primary link point to. */
+  href: string;
+  /** Label for the primary link, e.g. "Read case study". */
+  ctaLabel?: string;
+  /** Pill shown over the image on hover. */
+  hoverLabel?: string;
   title: string;
   category: string;
   description: string;
   image: string;
-  website: string;
+  /** Optional external link shown beside the primary one. */
+  website?: string;
   imageAlt?: string;
   tags?: readonly string[];
   imagePosition?: string;
@@ -42,7 +48,9 @@ function fadeUp(delay = 0, reduceMotion = false) {
 }
 
 export function ProjectFeature({
-  slug,
+  href,
+  ctaLabel = "Read case study",
+  hoverLabel = "View case study",
   title,
   category,
   description,
@@ -54,7 +62,7 @@ export function ProjectFeature({
   priority = false,
 }: ProjectFeatureProps) {
   const reduceMotion = useReducedMotion() ?? false;
-  const caseStudyHref = `/work/${slug}`;
+  const caseStudyHref = href;
 
   return (
     <article className="border-b border-[var(--color-border)] py-14 md:py-20 lg:py-24">
@@ -101,7 +109,7 @@ export function ProjectFeature({
             aria-hidden="true"
             className="pointer-events-none absolute bottom-4 right-4 inline-flex translate-y-2 items-center gap-2 bg-accent px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--color-paper)] opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 md:bottom-6 md:right-6"
           >
-            View case study <span>→</span>
+            {hoverLabel} <span>→</span>
           </span>
         </Link>
       </m.div>
@@ -134,7 +142,8 @@ export function ProjectFeature({
               className="group inline-flex items-center gap-2 border-b border-[var(--color-text)] pb-[2px] text-[13px] leading-none text-[var(--color-text)] transition-colors duration-300 ease-out hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:text-accent focus-visible:outline-none"
             >
               <span>
-                Read case study<span className="sr-only">: {title}</span>
+                {ctaLabel}
+                <span className="sr-only">: {title}</span>
               </span>
               <span
                 aria-hidden="true"
@@ -144,22 +153,24 @@ export function ProjectFeature({
               </span>
             </Link>
 
-            <a
-              href={website}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 pb-[2px] text-[13px] leading-none text-[var(--color-text-secondary)] transition-colors duration-300 ease-out hover:text-accent focus-visible:text-accent focus-visible:outline-none"
-            >
-              <span>
-                Visit website<span className="sr-only"> for {title} (opens in a new tab)</span>
-              </span>
-              <span
-                aria-hidden="true"
-                className="inline-block transition-transform duration-300 ease-out group-hover:-translate-y-[2px] group-hover:translate-x-[3px]"
+            {website ? (
+              <a
+                href={website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 pb-[2px] text-[13px] leading-none text-[var(--color-text-secondary)] transition-colors duration-300 ease-out hover:text-accent focus-visible:text-accent focus-visible:outline-none"
               >
-                ↗
-              </span>
-            </a>
+                <span>
+                  Visit website<span className="sr-only"> for {title} (opens in a new tab)</span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="inline-block transition-transform duration-300 ease-out group-hover:-translate-y-[2px] group-hover:translate-x-[3px]"
+                >
+                  ↗
+                </span>
+              </a>
+            ) : null}
           </div>
         </div>
       </m.div>

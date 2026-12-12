@@ -27,7 +27,7 @@ export function SelectedWork() {
           {featuredProjects.map((project, i) => (
             <ProjectFeature
               key={project.slug}
-              slug={project.slug}
+              href={`/work/${project.slug}`}
               title={project.title}
               category={project.category}
               description={project.description}
@@ -35,7 +35,7 @@ export function SelectedWork() {
               image={project.heroImage.src}
               imageAlt={project.heroImage.alt}
               imagePosition={project.heroImage.position}
-              tags={project.technologies}
+              tags={[...(project.technologies ?? []), ...(project.cms ?? [])]}
               priority={i === 0}
             />
           ))}
