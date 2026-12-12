@@ -185,10 +185,19 @@ export function Daylight() {
     setState(readUrlState());
   }, []);
 
+  // Keep the URL in step with the state, but only once the user pauses. Browsers cap history updates
+  // (Safari throws a SecurityError after 100 calls in 30 seconds), and dragging the slider fires one per day.
   useEffect(() => {
     if (!state) return;
-    const params = new URLSearchParams({ date: state.date, place: state.placeId });
-    window.history.replaceState(null, "", `${window.location.pathname}?${params}`);
+    const timer = window.setTimeout(() => {
+      try {
+        const params = new URLSearchParams({ date: state.date, place: state.placeId });
+        window.history.replaceState(null, "", `${window.location.pathname}?${params}`);
+      } catch {
+        // A shareable URL is a nicety; never let it break the tool.
+      }
+    }, 300);
+    return () => window.clearTimeout(timer);
   }, [state]);
 
   const view = useMemo(() => {
@@ -198,11 +207,18 @@ export function Daylight() {
     const today = sunTimes(parsed.year, parsed.month, parsed.day, place);
     const previous = new Date(Date.UTC(parsed.year, parsed.month - 1, parsed.day - 1));
     const yesterday = sunTimes(previous.getUTCFullYear(), previous.getUTCMonth() + 1, previous.getUTCDate(), place);
-    const lengths = yearOfDayLengths(parsed.year, place);
-    return { parsed, place, today, delta: today.dayLengthMinutes - yesterday.dayLengthMinutes, lengths };
+    return { parsed, place, today, delta: today.dayLengthMinutes - yesterday.dayLengthMinutes };
   }, [state]);
 
-  if (!state || !view) {
+  // The year curve only depends on the year and place, so dragging the slider must not recompute it.
+  const year = view?.parsed.year;
+  const placeKey = view?.place.id;
+  const lengths = useMemo(() => {
+    if (year === undefined || placeKey === undefined) return null;
+    return yearOfDayLengths(year, PLACES.find((p) => p.id === placeKey) ?? PLACES[0]);
+  }, [year, placeKey]);
+
+  if (!state || !view || !lengths) {
     return (
       <div aria-busy="true" className="min-h-[34rem]">
         <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-[var(--color-text-muted)]">Loading</p>
@@ -210,7 +226,7 @@ export function Daylight() {
     );
   }
 
-  const { parsed, place, today, delta, lengths } = view;
+  const { parsed, place, today, delta } = view;
   const index = dayOfYear(parsed);
   const times = describe(today, place.timeZone);
   const longest = Math.max(...lengths);
