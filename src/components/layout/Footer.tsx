@@ -56,10 +56,11 @@ export function Footer() {
 
           <m.a
             href={`mailto:${CONTACT_EMAIL}`}
+            aria-label="Contact by email"
             className="group mt-6 flex items-start justify-between gap-4 break-words text-[clamp(1.9rem,7.2vw,7.5rem)] font-medium leading-[0.95] tracking-[-0.055em] transition-colors duration-300 ease-out hover:text-accent focus-visible:text-accent focus-visible:outline-none md:mt-8"
             {...fadeUp(0.08, reduceMotion, 16)}
           >
-            <span className="min-w-0 [overflow-wrap:anywhere]">{CONTACT_EMAIL}</span>
+            <span className="min-w-0">Contact</span>
             <span
               aria-hidden="true"
               className="inline-block shrink-0 text-[0.7em] leading-[1.1] transition-transform duration-300 ease-out group-hover:-translate-y-[4px] group-hover:translate-x-[4px]"
