@@ -20,6 +20,7 @@ export function MoreWork() {
           {moreWorkProjects.map((project) => (
             <MoreWorkItem
               key={project.slug}
+              slug={project.slug}
               title={project.title}
               category={project.category}
               description={project.summary ?? project.description}

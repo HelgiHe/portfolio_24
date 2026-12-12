@@ -27,6 +27,7 @@ export function SelectedWork() {
           {featuredProjects.map((project, i) => (
             <ProjectFeature
               key={project.slug}
+              slug={project.slug}
               title={project.title}
               category={project.category}
               description={project.description}
