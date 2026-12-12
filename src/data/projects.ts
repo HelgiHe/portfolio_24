@@ -40,165 +40,14 @@ export type ProjectData = {
 
 export const projects: ProjectData[] = [
   {
-    slug: "harpa",
-
-    title: "Harpa",
-    category: "Cultural platform · Web",
-    description:
-      "Frontend development for Harpa, one of Reykjavík’s most iconic cultural landmarks. Built a fast, highly interactive digital experience alongside a custom Gatsby integration with the Tix API, automating event data and simplifying content management.",
-    externalLink: "https://www.harpa.is",
-    featured: true,
-    role: ["Frontend development"],
-    technologies: ["GatsbyJS", "TypeScript", "Tailwind CSS", "Contentful"],
-    heroImage: {
-      src: "/harpa_new.webp",
-      alt: "Harpa cultural platform shown on a laptop in a wide editorial composition.",
-      aspect: "landscape",
-      position: "object-center",
-    },
-    intro:
-      "Frontend development for one of Reykjavík’s most iconic cultural landmarks.",
-    sections: [
-      {
-        label: "Overview",
-        text: "The website for Harpa, Reykjavík’s concert and conference hall. It serves two audiences at once: visitors planning a concert or a day out, and organisations looking to hold conferences, meetings and events in the building.",
-      },
-      {
-        label: "Structure",
-        text: "The site is organised around four areas: the programme; visiting (opening hours, parking and transport, dining, tours, accessibility, tickets and gift cards); event hosting (halls and spaces, conferences, meetings, parties and room booking); and Harpa itself, from news and resident organisations to its sustainability policy and music grants.",
-      },
-      {
-        label: "Live information",
-        text: "Practical details stay front and centre: opening hours with an open-now indicator, a news feed, and direct routes into the programme and ticket sales. The site is available in Icelandic and English.",
-      },
-      {
-        label: "Integration",
-        text: "A custom Gatsby source integration connects the website with the Tix ticketing API. Event data is pulled into Gatsby’s data layer and sits alongside the Contentful content, automating event data and reducing manual content work.",
-      },
-      {
-        label: "Content experience",
-        text: "Contentful supports editorial content while the site provides access to event information and Harpa’s annual report.",
-      },
-    ],
-    galleries: [
-      {
-        type: "full",
-        items: [
-          {
-            src: "/harpa.webp",
-            alt: "Harpa’s website on a phone, showing a colourful anniversary campaign with a large headline and a yellow call-to-action button.",
-            aspect: "phone",
-            position: "object-top",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    slug: "epli",
-
-    title: "Epli",
-    category: "E-commerce · Web",
-    description:
-      "Frontend development for Epli’s e-commerce experience, creating a polished and responsive storefront across Apple’s product ecosystem. The platform brings together product discovery, promotions, services and commerce in a clear, highly visual shopping experience.",
-    externalLink: "https://www.epli.is",
-    featured: true,
-    heroImage: {
-      src: "/epli.webp",
-      alt: "Epli storefront experience featuring Apple products in a clean retail composition.",
-      aspect: "landscape",
-      position: "object-center",
-    },
-    intro:
-      "Frontend development for a polished e-commerce storefront across Apple’s product ecosystem.",
-    sections: [
-      {
-        label: "Overview",
-        text: "Epli is Apple’s authorised distributor and service provider in Iceland, with stores in Reykjavík and Kópavogur and its own workshop. The website is both a storefront and a service hub.",
-      },
-      {
-        label: "Commerce experience",
-        text: "Each product line, from Mac and iPhone to iPad, Watch and AirPods, has its own overview, model pages and buying flow, reached through a mega menu and a cart. New and discounted products are flagged directly in the navigation.",
-      },
-      {
-        label: "Trade-in",
-        text: "A trade-in flow lets customers say which device they own, see its trade-in value and use it as credit towards a new Apple product.",
-      },
-      {
-        label: "Service and stores",
-        text: "Alongside shopping, the site covers the workshop and service pages, extended warranty and FAQ content, and today’s opening hours for each store.",
-      },
-    ],
-    galleries: [],
-  },
-  {
-    slug: "skagi",
-
-    title: "Skagi",
-    category: "Financial platform · Web",
-    description:
-      "Frontend development for Skagi’s digital platform, combining a modern content experience with live financial data. Integrated with Keldan to transform up-to-date market information into clear, interactive data visualizations.",
-    externalLink: "https://www.skagi.is",
-    featured: true,
-    role: ["Frontend development"],
-    technologies: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "Prismic",
-      "Recharts",
-    ],
-    heroImage: {
-      src: "/skagi_new.webp",
-      alt: "Skagi financial platform interface with charts and live market information.",
-      aspect: "landscape",
-      position: "object-center",
-    },
-    intro: "Corporate and investor platform for a listed financial group.",
-    sections: [
-      {
-        label: "Overview",
-        text: "Skagi is a financial group listed on Nasdaq Iceland, made up of VÍS (insurance), Fossar (investment bank) and Íslensk verðbréf (funds and asset management). The website is the group’s corporate presence and its investor-relations home.",
-      },
-      {
-        label: "Financial data",
-        text: "Integration with Keldan retrieves and displays current market information: the share price with its one-year high, low and year-to-date change, market value, recent trades, and a table of the twenty largest shareholders that updates daily.",
-      },
-      {
-        label: "Data visualization",
-        text: "A six-month share price chart and the interface around it present the numbers clearly. The page itself renders up front while the live tables and charts load afterwards, so content is visible immediately and the data stays current.",
-      },
-      {
-        label: "Content",
-        text: "Content is managed in Prismic: pages, navigation and news, plus investor pages covering quarterly results, presentations, financial targets, governance documents and the annual report.",
-      },
-    ],
-    galleries: [
-      {
-        type: "full",
-        items: [
-          {
-            src: "/skagi_1.webp",
-            alt: "Skagi’s website on a phone, showing the logo and menu, the mountain image, the headline ‘Nýtt afl á fjármálamarkaði’ and the introduction.",
-            aspect: "phone",
-            position: "object-top",
-          },
-        ],
-        surface: "elevated",
-      },
-    ],
-  },
-  {
     slug: "heilsuvera",
 
     title: "Heilsuvera",
     category: "Interactive health tools · Web",
     description:
-      "Development of interactive health tools for Iceland’s public health platform, including configurable health assessments and calculators for blood pressure, BMI and other health metrics.",
+      "Interactive health tools for Iceland’s public health platform: assessments that editors configure in Umbraco, and calculators for blood pressure and BMI. One implementation serves many questionnaires, and every tool ends in a clear result with next steps.",
     externalLink: "https://www.heilsuvera.is/heilsuheimur/",
-    summary:
-      "Assessments, calculators and configurable health experiences.",
+    featured: true,
     role: ["Frontend development"],
     cms: ["Umbraco"],
     compact: true,
@@ -209,7 +58,7 @@ export const projects: ProjectData[] = [
       position: "object-top",
     },
     intro:
-      "Development of interactive tools for Iceland’s public health platform.",
+      "Interactive health tools: configurable assessments and calculators.",
     sections: [
       {
         label: "Overview",
@@ -263,12 +112,163 @@ export const projects: ProjectData[] = [
     ],
   },
   {
+    slug: "skagi",
+
+    title: "Skagi",
+    category: "Financial platform · Web",
+    description:
+      "A corporate and investor platform where live market data arrives through the Keldan API, behind a wrapper layer, and is shown as charts and tables. The page renders first and the data follows, so nothing waits on a feed.",
+    externalLink: "https://www.skagi.is",
+    featured: true,
+    role: ["Frontend development"],
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Prismic",
+      "Keldan API",
+      "Recharts",
+    ],
+    heroImage: {
+      src: "/skagi_new.webp",
+      alt: "Skagi financial platform interface with charts and live market information.",
+      aspect: "landscape",
+      position: "object-center",
+    },
+    intro: "Corporate and investor platform for a listed financial group.",
+    sections: [
+      {
+        label: "Overview",
+        text: "Skagi is a financial group listed on Nasdaq Iceland, made up of VÍS (insurance), Fossar (investment bank) and Íslensk verðbréf (funds and asset management). The website is the group’s corporate presence and its investor-relations home.",
+      },
+      {
+        label: "Financial data",
+        text: "Market data comes from the Keldan API, consumed through a wrapper layer rather than called directly from the browser. It retrieves and displays current market information: the share price with its one-year high, low and year-to-date change, market value, recent trades, and a table of the twenty largest shareholders that updates daily.",
+      },
+      {
+        label: "Data visualization",
+        text: "A six-month share price chart and the interface around it present the numbers clearly. The page itself renders up front while the live tables and charts load afterwards, so content is visible immediately and the data stays current.",
+      },
+      {
+        label: "Content",
+        text: "Content is managed in Prismic: pages, navigation and news, plus investor pages covering quarterly results, presentations, financial targets, governance documents and the annual report.",
+      },
+    ],
+    galleries: [
+      {
+        type: "full",
+        items: [
+          {
+            src: "/skagi_1.webp",
+            alt: "Skagi’s website on a phone, showing the logo and menu, the mountain image, the headline ‘Nýtt afl á fjármálamarkaði’ and the introduction.",
+            aspect: "phone",
+            position: "object-top",
+          },
+        ],
+        surface: "elevated",
+      },
+    ],
+  },
+  {
+    slug: "harpa",
+
+    title: "Harpa",
+    category: "Cultural platform · Web",
+    description:
+      "The website for Reykjavík’s concert hall, where ticketing data flows in on its own. A custom Gatsby source plugin pulls events from the Tix API into the same data layer as the Contentful content, so the programme is never typed in twice.",
+    externalLink: "https://www.harpa.is",
+    featured: true,
+    role: ["Frontend development"],
+    technologies: ["GatsbyJS", "TypeScript", "Tailwind CSS", "Contentful"],
+    heroImage: {
+      src: "/harpa_new.webp",
+      alt: "Harpa cultural platform shown on a laptop in a wide editorial composition.",
+      aspect: "landscape",
+      position: "object-center",
+    },
+    intro:
+      "A concert hall website where ticketing data flows in automatically.",
+    sections: [
+      {
+        label: "Overview",
+        text: "The website for Harpa, Reykjavík’s concert and conference hall. It serves two audiences at once: visitors planning a concert or a day out, and organisations looking to hold conferences, meetings and events in the building.",
+      },
+      {
+        label: "Structure",
+        text: "The site is organised around four areas: the programme; visiting (opening hours, parking and transport, dining, tours, accessibility, tickets and gift cards); event hosting (halls and spaces, conferences, meetings, parties and room booking); and Harpa itself, from news and resident organisations to its sustainability policy and music grants.",
+      },
+      {
+        label: "Live information",
+        text: "Practical details stay front and centre: opening hours with an open-now indicator, a news feed, and direct routes into the programme and ticket sales. The site is available in Icelandic and English.",
+      },
+      {
+        label: "Integration",
+        text: "A custom Gatsby source integration connects the website with the Tix ticketing API. Event data is pulled into Gatsby’s data layer and sits alongside the Contentful content, automating event data and reducing manual content work.",
+      },
+      {
+        label: "Content experience",
+        text: "Contentful supports editorial content while the site provides access to event information and Harpa’s annual report.",
+      },
+    ],
+    galleries: [
+      {
+        type: "full",
+        items: [
+          {
+            src: "/harpa.webp",
+            alt: "Harpa’s website on a phone, showing a colourful anniversary campaign with a large headline and a yellow call-to-action button.",
+            aspect: "phone",
+            position: "object-top",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "epli",
+
+    title: "Epli",
+    category: "E-commerce · Web",
+    description:
+      "A storefront and service hub for Apple’s distributor in Iceland. Every product line has its own buying flow, and trade-in, workshop and store information sit in the same experience as the shop.",
+    externalLink: "https://www.epli.is",
+    featured: true,
+    heroImage: {
+      src: "/epli.webp",
+      alt: "Epli storefront experience featuring Apple products in a clean retail composition.",
+      aspect: "landscape",
+      position: "object-center",
+    },
+    intro:
+      "A storefront and service hub for Apple in Iceland.",
+    sections: [
+      {
+        label: "Overview",
+        text: "Epli is Apple’s authorised distributor and service provider in Iceland, with stores in Reykjavík and Kópavogur and its own workshop. The website is both a storefront and a service hub.",
+      },
+      {
+        label: "Commerce experience",
+        text: "Each product line, from Mac and iPhone to iPad, Watch and AirPods, has its own overview, model pages and buying flow, reached through a mega menu and a cart. New and discounted products are flagged directly in the navigation.",
+      },
+      {
+        label: "Trade-in",
+        text: "A trade-in flow lets customers say which device they own, see its trade-in value and use it as credit towards a new Apple product.",
+      },
+      {
+        label: "Service and stores",
+        text: "Alongside shopping, the site covers the workshop and service pages, extended warranty and FAQ content, and today’s opening hours for each store.",
+      },
+    ],
+    galleries: [],
+  },
+  {
     slug: "distica",
 
     title: "Distica",
     category: "Healthcare / E-commerce · Web",
     description:
-      "Web shop and customer portal for a healthcare importer and distributor in Iceland.",
+      "A web shop and customer portal for a healthcare importer and distributor in Iceland.",
     summary:
       "Web shop and customer portal for a healthcare importer and distributor.",
     externalLink: "https://www.distica.is",
@@ -279,7 +279,7 @@ export const projects: ProjectData[] = [
       aspect: "landscape",
       position: "object-top",
     },
-    intro: "Frontend work for a healthcare distributor’s web shop.",
+    intro: "A web shop for a healthcare distributor.",
     sections: [
       {
         label: "Overview",
@@ -311,7 +311,7 @@ export const projects: ProjectData[] = [
       aspect: "landscape",
       position: "object-top",
     },
-    intro: "Frontend work for a health and wellness webshop.",
+    intro: "A health and wellness webshop.",
     sections: [
       {
         label: "Overview",
