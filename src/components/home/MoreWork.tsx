@@ -3,7 +3,7 @@ import { projects } from "@/data/projects";
 import { MoreWorkItem } from "./MoreWorkItem";
 
 const moreWorkProjects = projects.filter(
-  (project) => !project.featured && project.externalLink,
+  (project) => !project.featured && !project.personal && project.externalLink,
 );
 
 export function MoreWork() {
