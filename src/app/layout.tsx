@@ -1,7 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { GeistSans } from "geist/font/sans";
+import localFont from "next/font/local";
 import { MotionProvider } from "@/components/MotionProvider";
 import "./globals.css";
+
+// Schibsted Grotesk (SIL OFL), self-hosted. The latin subset covers Icelandic (þ ð æ ö á é í ó ú ý).
+const sans = localFont({
+  src: "./fonts/schibsted-grotesk-latin-wght-normal.woff2",
+  weight: "400 900",
+  variable: "--font-sans",
+  display: "swap",
+});
 
 const title = "Helgi Helgason — Product engineer";
 const description =
@@ -34,7 +42,7 @@ type RootLayoutProps = {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="en" className={`${GeistSans.variable}`}>
+    <html lang="en" className={sans.variable}>
       <body>
         <MotionProvider>{children}</MotionProvider>
       </body>

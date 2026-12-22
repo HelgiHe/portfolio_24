@@ -19,7 +19,7 @@ export default function NotFound() {
             </p>
 
             <div>
-              <h1 className="text-[clamp(3.4rem,14vw,12rem)] font-medium uppercase leading-[0.86] tracking-[-0.06em] text-[var(--color-text)]">
+              <h1 className="text-[clamp(3.4rem,14vw,12rem)] font-medium leading-[0.9] tracking-[-0.05em] text-[var(--color-text)]">
                 Not found
               </h1>
               <Link

@@ -15,7 +15,7 @@ export function Hero() {
           <div>
             <h1
               id="hero-heading"
-              className="animate-rise text-[clamp(3.4rem,17.5vw,5.5rem)] font-medium uppercase leading-[0.86] tracking-[-0.06em] text-[var(--color-text)] md:text-[clamp(4.5rem,12vw,12rem)] md:leading-[0.84] md:tracking-[-0.065em]"
+              className="animate-rise text-[clamp(3.4rem,21vw,6.5rem)] font-medium leading-[0.9] tracking-[-0.05em] text-[var(--color-text)] md:text-[clamp(4.5rem,14vw,14rem)] md:leading-[0.9] md:tracking-[-0.05em]"
             >
               <span className="block">Helgi</span>
               <span className="block">
