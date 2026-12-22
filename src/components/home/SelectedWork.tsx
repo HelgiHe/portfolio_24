@@ -17,9 +17,9 @@ export function SelectedWork() {
         <div className="pt-6 md:pt-8 lg:pt-10">
           <p
             id="selected-work-heading"
-            className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--color-text-secondary)]"
+            className=" text-[13px] text-[var(--color-text-secondary)]"
           >
-            Selected Work
+            Selected work
           </p>
         </div>
 

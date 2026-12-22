@@ -9,8 +9,6 @@ type ProjectFeatureProps = {
   href: string;
   /** Label for the primary link, e.g. "Read case study". */
   ctaLabel?: string;
-  /** Pill shown over the image on hover. */
-  hoverLabel?: string;
   title: string;
   category: string;
   description: string;
@@ -50,7 +48,6 @@ function fadeUp(delay = 0, reduceMotion = false) {
 export function ProjectFeature({
   href,
   ctaLabel = "Read case study",
-  hoverLabel = "View case study",
   title,
   category,
   description,
@@ -73,7 +70,7 @@ export function ProjectFeature({
         <h2 className="text-[clamp(2.75rem,7vw,7rem)] font-medium leading-[0.9] tracking-[-0.06em] text-[var(--color-text)]">
           {title}
         </h2>
-        <p className="font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--color-text-secondary)] md:pb-2 md:text-[12px]">
+        <p className=" text-[13px] text-[var(--color-text-secondary)] md:pb-2 md:text-[13px]">
           {category}
         </p>
       </m.header>
@@ -104,13 +101,6 @@ export function ProjectFeature({
               priority={priority}
             />
           </div>
-
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-4 right-4 inline-flex translate-y-2 items-center gap-2 bg-accent px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--color-paper)] opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 md:bottom-6 md:right-6"
-          >
-            {hoverLabel} <span>→</span>
-          </span>
         </Link>
       </m.div>
 
@@ -124,12 +114,9 @@ export function ProjectFeature({
 
         <div className="flex flex-col gap-y-6 lg:col-span-4 lg:col-start-9 lg:items-start">
           {tags?.length ? (
-            <ul className="flex flex-wrap gap-2" aria-label="Technologies">
+            <ul className="flex flex-wrap text-[14px] text-[var(--color-text-secondary)]" aria-label="Technologies">
               {tags.map((tag) => (
-                <li
-                  key={tag}
-                  className="rounded-full border border-[var(--color-border)] px-3 py-1 font-mono text-[11px] tracking-[0.02em] text-[var(--color-text-secondary)]"
-                >
+                <li key={tag} className="mr-[0.4em] after:content-[','] last:after:content-['']">
                   {tag}
                 </li>
               ))}
@@ -139,17 +126,11 @@ export function ProjectFeature({
           <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
             <Link
               href={caseStudyHref}
-              className="group inline-flex items-center gap-2 border-b border-[var(--color-text)] pb-[2px] text-[13px] leading-none text-[var(--color-text)] transition-colors duration-300 ease-out hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:text-accent focus-visible:outline-none"
+              className="inline-flex items-center border-b border-[var(--color-text)] pb-[2px] text-[14px] leading-none text-[var(--color-text)] transition-colors duration-300 ease-out hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:text-accent focus-visible:outline-none"
             >
               <span>
                 {ctaLabel}
                 <span className="sr-only">: {title}</span>
-              </span>
-              <span
-                aria-hidden="true"
-                className="inline-block transition-transform duration-300 ease-out group-hover:translate-x-[3px]"
-              >
-                →
               </span>
             </Link>
 
@@ -158,7 +139,7 @@ export function ProjectFeature({
                 href={website}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 pb-[2px] text-[13px] leading-none text-[var(--color-text-secondary)] transition-colors duration-300 ease-out hover:text-accent focus-visible:text-accent focus-visible:outline-none"
+                className="group inline-flex items-center gap-2 pb-[2px] text-[14px] leading-none text-[var(--color-text-secondary)] transition-colors duration-300 ease-out hover:text-accent focus-visible:text-accent focus-visible:outline-none"
               >
                 <span>
                   Visit website<span className="sr-only"> for {title} (opens in a new tab)</span>

@@ -8,9 +8,9 @@ export function IndependentWork() {
         <div className="pt-6 md:pt-8 lg:pt-10">
           <p
             id="independent-heading"
-            className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--color-text-secondary)]"
+            className=" text-[13px] text-[var(--color-text-secondary)]"
           >
-            Independent Work
+            Independent work
           </p>
         </div>
 
@@ -25,7 +25,6 @@ export function IndependentWork() {
             imagePosition="object-top"
             tags={["TypeScript", "Next.js", "SVG", "Node test runner"]}
             ctaLabel="Open Daylight"
-            hoverLabel="Open Daylight"
           />
         </div>
       </Container>

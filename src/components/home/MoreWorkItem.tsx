@@ -51,7 +51,7 @@ export function MoreWorkItem({
         </a>
 
         <div className="col-span-2 md:col-span-1 md:col-start-2 md:row-start-1">
-          <p className="font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--color-text-secondary)] md:text-[12px]">
+          <p className=" text-[13px] text-[var(--color-text-secondary)] md:text-[13px]">
             {category}
           </p>
           <p className="mt-3 max-w-[35ch] text-[14px] leading-[1.55] text-[var(--color-text-muted)] md:text-[15px]">

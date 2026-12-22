@@ -10,8 +10,8 @@ export function ProjectNavigation({ nextProject }: ProjectNavigationProps) {
     <section className="border-t border-[var(--color-border)] py-16 md:py-20 lg:py-24">
       <div className="grid grid-cols-1 gap-y-6 lg:grid-cols-12 lg:gap-x-12 xl:gap-x-16">
         <div className="lg:col-span-3">
-          <p className="text-[11px] uppercase tracking-[0.08em] text-[var(--color-text-muted)]">
-            Next Project
+          <p className="text-[13px] text-[var(--color-text-muted)]">
+            Next project
           </p>
         </div>
 
@@ -24,12 +24,6 @@ export function ProjectNavigation({ nextProject }: ProjectNavigationProps) {
               <h2 className="text-[clamp(2.75rem,6vw,5.5rem)] font-medium leading-[0.92] tracking-[-0.055em] text-[var(--color-text)] transition-transform duration-300 ease-out group-hover:translate-x-[3px] group-focus-visible:translate-x-[3px]">
                 {nextProject.title}
               </h2>
-              <span
-                aria-hidden="true"
-                className="mb-2 inline-block text-[1.5rem] text-[var(--color-text)] transition-transform duration-300 ease-out group-hover:translate-x-[3px] group-hover:-translate-y-[2px] group-focus-visible:translate-x-[3px] group-focus-visible:-translate-y-[2px]"
-              >
-                ↗
-              </span>
             </div>
           </Link>
 
@@ -39,12 +33,6 @@ export function ProjectNavigation({ nextProject }: ProjectNavigationProps) {
               className="group inline-flex items-center gap-1 text-[13px] text-[var(--color-text-secondary)] transition-colors duration-300 ease-out hover:text-[var(--color-text)] focus-visible:text-[var(--color-text)] focus-visible:outline-none"
             >
               <span>Back to work</span>
-              <span
-                aria-hidden="true"
-                className="inline-block transition-transform duration-300 ease-out group-hover:-translate-y-[2px] group-focus-visible:-translate-y-[2px]"
-              >
-                ↑
-              </span>
             </Link>
           </div>
         </div>

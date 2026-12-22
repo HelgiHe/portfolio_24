@@ -30,7 +30,7 @@ export function Intro() {
         <div className="grid grid-cols-1 gap-y-10 lg:grid-cols-12 lg:gap-x-12">
           <p
             id="approach-heading"
-            className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--color-text-secondary)] lg:col-span-3"
+            className=" text-[13px] text-[var(--color-text-secondary)] lg:col-span-3"
           >
             Approach
           </p>

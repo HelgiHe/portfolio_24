@@ -21,13 +21,13 @@ export function Header() {
           <Link
             href={homeHref}
             aria-label="HH. Helgi Helgason, home"
-            className="text-[0.95rem] font-medium uppercase tracking-[-0.04em] text-[var(--color-text)]"
+            className="text-[0.95rem] font-medium tracking-[-0.04em] text-[var(--color-text)]"
           >
-            HH<span className="text-accent">.</span>
+            HH
           </Link>
 
           <nav aria-label="Primary">
-            <ul className="flex items-center gap-6 font-mono text-[12px] uppercase tracking-[0.04em] text-[var(--color-text-secondary)] md:gap-10 md:text-[13px] lg:gap-12">
+            <ul className="flex items-center gap-6 text-[13px] text-[var(--color-text-secondary)] md:gap-10 md:text-[13px] lg:gap-12">
               {navItems.map((item) => (
                 <li key={item.href}>
                   <Link
@@ -39,10 +39,6 @@ export function Header() {
                   </Link>
                 </li>
               ))}
-              <li aria-hidden="true" className="relative flex h-[10px] w-[10px] items-center justify-center">
-                <span className="pulse-ring absolute inline-block h-full w-full rounded-full bg-accent" />
-                <span className="relative block h-[10px] w-[10px] rounded-full bg-accent" />
-              </li>
             </ul>
           </nav>
         </div>
