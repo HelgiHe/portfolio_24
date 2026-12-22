@@ -18,7 +18,7 @@ export type ProjectGalleryBlock = {
 };
 
 export type ProjectData = {
-  slug: "harpa" | "epli" | "skagi" | "heilsuvera" | "distica" | "velvera";
+  slug: "harpa" | "epli" | "skagi" | "heilsuvera" | "distica" | "velvera" | "frettie";
 
   title: string;
   category: string;
@@ -26,6 +26,8 @@ export type ProjectData = {
   externalLink?: string;
   /** Shown as a large feature on the homepage; otherwise listed under More Work. */
   featured?: boolean;
+  /** Independent work: shown under Independent Work on the homepage, not in the client lists. */
+  personal?: boolean;
   /** One-line blurb for the More Work list. */
   summary?: string;
   role?: string[];
@@ -327,6 +329,98 @@ export const projects: ProjectData[] = [
       },
     ],
     galleries: [],
+  },
+  {
+    slug: "frettie",
+
+    title: "Frettie",
+    category: "Independent product · Web app",
+    description:
+      "A guitar fretboard trainer. Hear a note, see where it lives on the neck and name it, with ear training, a microphone tuner and progress that can sync across devices. Notes are synthesised in the browser and the tuner detects pitch from the microphone.",
+    externalLink: "https://frettie-six.vercel.app",
+    personal: true,
+    role: ["Design and development"],
+    technologies: ["Next.js", "React", "Web Audio API", "Supabase"],
+    heroImage: {
+      src: "/frettie.webp",
+      alt: "Frettie’s practice screen on a dark interface: a guitar fretboard with the first five frets highlighted, a streak counter, the Name it, Find it, Find all and Play it mode selector, and fret and note filters.",
+      aspect: "landscape",
+      position: "object-top",
+    },
+    intro: "Learn the guitar fretboard by ear and by eye.",
+    sections: [
+      {
+        label: "Overview",
+        text: "Frettie trains one thing: knowing where every note lives on the neck of a guitar. It plays a note, shows a position on the fretboard and asks you to name it, find it or play it. It runs in the browser, works on a phone and can be installed as an app.",
+      },
+      {
+        label: "Practice",
+        text: "Four modes (name it, find it, find all, play it) work over the frets, strings and notes the learner chooses. Smart review asks more of the spots you miss or answer slowly and less of the ones you have nailed, and a miss comes back within a few questions. Sessions run to a set number of questions or against the clock, with keyboard shortcuts for answering.",
+      },
+      {
+        label: "Ear training",
+        text: "Intervals and chords to recognise by ear, played up, down or together. Learners start with an easy set of five intervals, and each one can be learned by its sound or tied to a tune they know.",
+      },
+      {
+        label: "Sound and pitch",
+        text: "Notes are synthesised in the browser with the Web Audio API rather than played from audio files. The tuner listens through the microphone and detects pitch, with echo cancellation, noise suppression and automatic gain switched off so the browser does not filter out the note. It supports alternate tunings and an adjustable A4 reference.",
+      },
+      {
+        label: "Reference",
+        text: "A full-neck reference shows every note, plus scales and triads, and tapping a note highlights it everywhere on the neck.",
+      },
+      {
+        label: "Progress",
+        text: "History shows accuracy over time, the weakest notes and a heat map of the whole fretboard. It stays on the device by default. An optional account backs it up and syncs it across devices, progress can be exported to a file and imported from one, and a quiz can be shared as a challenge for a friend.",
+      },
+      {
+        label: "Build",
+        text: "A Next.js app with Supabase for accounts and storage. A web manifest and service worker let it install and open like a native app.",
+      },
+    ],
+    galleries: [
+      {
+        type: "full",
+        items: [
+          {
+            src: "/frettie_quiz.webp",
+            alt: "A Frettie quiz question: a yellow question mark on a fretboard marks a note to name, with a Replay button and a grid of note buttons below.",
+            aspect: "landscape",
+            position: "object-top",
+          },
+        ],
+      },
+      {
+        type: "two-up",
+        items: [
+          {
+            src: "/frettie_notes.webp",
+            alt: "Frettie’s All notes reference: every note labelled across the whole neck, with note filters and tabs for notes, scales and triads.",
+            aspect: "landscape",
+            position: "object-top",
+            caption: "Whole-neck note reference",
+          },
+          {
+            src: "/frettie_tuner.webp",
+            alt: "Frettie’s tuner: a needle meter between flat and sharp, a Start tuner button, string selection and a choice of tunings with an A4 reference of 440 Hz.",
+            aspect: "landscape",
+            position: "object-top",
+            caption: "Microphone tuner",
+          },
+        ],
+      },
+      {
+        type: "full",
+        items: [
+          {
+            src: "/frettie_mobile.webp",
+            alt: "Frettie on a phone: the fretboard, a streak counter, the mode selector and fret range sliders, a yellow Start quiz button and a bottom tab bar.",
+            aspect: "phone",
+            position: "object-top",
+          },
+        ],
+      },
+    ],
   },
 ];
 

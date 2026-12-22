@@ -1,20 +1,35 @@
 import { Container } from "../layout/Container";
+import { projects } from "@/data/projects";
 import { ProjectFeature } from "./ProjectFeature";
+
+const personalProjects = projects.filter((project) => project.personal && project.externalLink);
 
 export function IndependentWork() {
   return (
     <section aria-labelledby="independent-heading" className="pt-8 md:pt-10 lg:pt-14">
       <Container>
         <div className="pt-6 md:pt-8 lg:pt-10">
-          <p
-            id="independent-heading"
-            className=" text-[13px] text-[var(--color-text-secondary)]"
-          >
+          <p id="independent-heading" className="text-[13px] text-[var(--color-text-secondary)]">
             Independent work
           </p>
         </div>
 
         <div className="mt-2 md:mt-4">
+          {personalProjects.map((project) => (
+            <ProjectFeature
+              key={project.slug}
+              href={`/work/${project.slug}`}
+              title={project.title}
+              category={project.category}
+              description={project.description}
+              website={project.externalLink}
+              image={project.heroImage.src}
+              imageAlt={project.heroImage.alt}
+              imagePosition={project.heroImage.position}
+              tags={[...(project.technologies ?? []), ...(project.cms ?? [])]}
+            />
+          ))}
+
           <ProjectFeature
             href="/daylight"
             title="Daylight"
