@@ -22,7 +22,7 @@ export function CaseStudyText({ label, text }: CaseStudyTextProps) {
     >
       <div className="lg:col-span-3 xl:col-span-3">
         {label ? (
-          <p className="text-[11px] uppercase tracking-[0.08em] text-[var(--color-text-muted)]">
+          <p className="text-[13px] text-[var(--color-text-muted)]">
             {label}
           </p>
         ) : null}

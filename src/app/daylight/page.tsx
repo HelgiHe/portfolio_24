@@ -17,11 +17,11 @@ export default function DaylightPage() {
       <main>
         <section className="border-b border-[var(--color-border)] pb-20 pt-12 md:pb-28 md:pt-20">
           <Container>
-            <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--color-text-secondary)]">
+            <p className=" text-[13px] text-[var(--color-text-secondary)]">
               Independent work
             </p>
             <h1 className="mt-6 text-[clamp(3.4rem,13vw,10rem)] font-medium leading-[0.86] tracking-[-0.065em] text-[var(--color-text)]">
-              Daylight<span className="text-accent">.</span>
+              Daylight
             </h1>
             <p className="mt-8 max-w-[34rem] text-[clamp(1.2rem,2vw,1.6rem)] leading-[1.25] tracking-[-0.02em] text-[var(--color-text)]">
               How long is the day, and how fast is it changing? Built for Iceland, where the answer swings from four hours

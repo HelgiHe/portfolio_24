@@ -11,8 +11,8 @@ export function MoreWork() {
     <section className="pb-24 pt-4 md:pb-32 md:pt-8 lg:pb-40 lg:pt-10">
       <Container>
         <div className="pt-6 md:pt-8 lg:pt-10">
-          <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--color-text-secondary)]">
-            More Work
+          <p className=" text-[13px] text-[var(--color-text-secondary)]">
+            More work
           </p>
         </div>
 

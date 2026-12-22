@@ -99,7 +99,6 @@ function Chart({
             textAnchor="end"
             className="fill-[var(--color-text-muted)]"
             fontSize="11"
-            fontFamily="var(--font-geist-mono), monospace"
           >
             {hours}h
           </text>
@@ -113,7 +112,6 @@ function Chart({
           y={H - 8}
           className="fill-[var(--color-text-muted)]"
           fontSize="11"
-          fontFamily="var(--font-geist-mono), monospace"
         >
           {MONTHS[m]}
         </text>
@@ -137,7 +135,7 @@ function Chart({
 function Stat({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
     <div>
-      <dt className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--color-text-muted)]">{label}</dt>
+      <dt className=" text-[13px] text-[var(--color-text-muted)]">{label}</dt>
       <dd className="mt-2 text-[clamp(1.9rem,4.4vw,3.6rem)] font-medium leading-none tracking-[-0.05em] tabular-nums text-[var(--color-text)]">
         {value}
       </dd>
@@ -221,7 +219,7 @@ export function Daylight() {
   if (!state || !view || !lengths) {
     return (
       <div aria-busy="true" className="min-h-[34rem]">
-        <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-[var(--color-text-muted)]">Loading</p>
+        <p className=" text-[13px] text-[var(--color-text-muted)]">Loading</p>
       </div>
     );
   }
@@ -235,7 +233,7 @@ export function Daylight() {
 
   const fieldClass =
     "mt-2 w-full rounded-none border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3 py-2.5 text-[15px] text-[var(--color-text)] focus-visible:border-accent focus-visible:outline-none";
-  const labelClass = "font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--color-text-secondary)]";
+  const labelClass = " text-[13px] text-[var(--color-text-secondary)]";
 
   return (
     <div>

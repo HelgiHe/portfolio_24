@@ -85,7 +85,7 @@ export default function AboutPage() {
             <div className="grid grid-cols-1 gap-y-8 pb-20 md:pb-24 lg:grid-cols-12 lg:gap-x-12 lg:pb-28 xl:gap-x-16 xl:pb-32">
               <div className="lg:col-span-8 xl:col-span-8">
                 <m.p
-                  className="text-[11px] uppercase tracking-[0.08em] text-[var(--color-text-secondary)]"
+                  className="text-[13px] text-[var(--color-text-secondary)]"
                   initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={reduceMotion ? { duration: 0 } : { duration: 0.64, ease }}
@@ -125,7 +125,7 @@ export default function AboutPage() {
             {...fadeUp(0, reduceMotion, 14)}
           >
             <div className="lg:col-span-3">
-              <p className="text-[11px] uppercase tracking-[0.08em] text-[var(--color-text-muted)]">
+              <p className="text-[13px] text-[var(--color-text-muted)]">
                 Approach
               </p>
             </div>
@@ -145,7 +145,7 @@ export default function AboutPage() {
           >
             <div className="grid grid-cols-1 gap-y-8 lg:grid-cols-12 lg:gap-x-12 xl:gap-x-16">
               <div className="lg:col-span-3">
-                <p className="text-[11px] uppercase tracking-[0.08em] text-[var(--color-text-muted)]">
+                <p className="text-[13px] text-[var(--color-text-muted)]">
                   Selected Experience
                 </p>
               </div>
@@ -175,7 +175,7 @@ export default function AboutPage() {
             {...fadeUp(0, reduceMotion, 14)}
           >
             <div className="lg:col-span-3">
-              <p className="text-[11px] uppercase tracking-[0.08em] text-[var(--color-text-muted)]">
+              <p className="text-[13px] text-[var(--color-text-muted)]">
                 Tools & Technology
               </p>
             </div>

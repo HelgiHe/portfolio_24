@@ -16,7 +16,7 @@ export function ProjectMeta({ items }: ProjectMetaProps) {
     <dl className="grid grid-cols-1 gap-y-8 border-t border-[var(--color-border)] pt-6 md:pt-7">
       {items.map((item) => (
         <div key={item.label} className="grid grid-cols-1 gap-y-2">
-          <dt className="text-[11px] uppercase tracking-[0.08em] text-[var(--color-text-muted)]">
+          <dt className="text-[13px] text-[var(--color-text-muted)]">
             {item.label}
           </dt>
           <dd className="text-[15px] leading-[1.5] text-[var(--color-text-secondary)] md:text-[16px]">
