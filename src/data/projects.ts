@@ -18,7 +18,7 @@ export type ProjectGalleryBlock = {
 };
 
 export type ProjectData = {
-  slug: "harpa" | "epli" | "skagi" | "heilsuvera" | "distica" | "velvera" | "frettie";
+  slug: "harpa" | "epli" | "skagi" | "heilsuvera" | "distica" | "velvera" | "sticky-frets";
 
   title: string;
   category: string;
@@ -331,19 +331,19 @@ export const projects: ProjectData[] = [
     galleries: [],
   },
   {
-    slug: "frettie",
+    slug: "sticky-frets",
 
-    title: "Frettie",
+    title: "Sticky Frets",
     category: "Independent product · Web app",
     description:
       "A guitar fretboard trainer. Hear a note, see where it lives on the neck and name it, with ear training, a microphone tuner and progress that can sync across devices. Notes are synthesised in the browser and the tuner detects pitch from the microphone.",
-    externalLink: "https://frettie-six.vercel.app",
+    externalLink: "https://stickyfrets.app",
     personal: true,
     role: ["Design and development"],
     technologies: ["Next.js", "React", "Web Audio API", "Supabase"],
     heroImage: {
-      src: "/frettie.webp",
-      alt: "Frettie’s practice screen on a dark interface: a guitar fretboard with the first five frets highlighted, a streak counter, the Name it, Find it, Find all and Play it mode selector, and fret and note filters.",
+      src: "/sticky-frets.webp",
+      alt: "Sticky Frets’ practice screen on a warm dark interface: a guitar fretboard with the first five frets highlighted, left-handed and test sound buttons, a streak counter, the Name it, Find it, Find all and Play it mode selector, and fret and note filters.",
       aspect: "landscape",
       position: "object-top",
     },
@@ -351,15 +351,15 @@ export const projects: ProjectData[] = [
     sections: [
       {
         label: "Overview",
-        text: "Frettie trains one thing: knowing where every note lives on the neck of a guitar. It plays a note, shows a position on the fretboard and asks you to name it, find it or play it. It runs in the browser, works on a phone and can be installed as an app.",
+        text: "Sticky Frets trains one thing: knowing where every note lives on the neck of a guitar. It plays a note, shows a position on the fretboard and asks you to name it, find it or play it. It runs in the browser, works on a phone and can be installed as an app.",
       },
       {
         label: "Practice",
-        text: "Four modes (name it, find it, find all, play it) work over the frets, strings and notes the learner chooses. Smart review asks more of the spots you miss or answer slowly and less of the ones you have nailed, and a miss comes back within a few questions. Sessions run to a set number of questions or against the clock, with keyboard shortcuts for answering.",
+        text: "Four modes (name it, find it, find all, play it) work over the frets, strings and notes the learner chooses. Smart review checks the spots that are due for review, asks more of the ones you miss or answer slowly and less of the ones you remember. There is a left-handed view, sessions run to a set number of questions or against the clock, and answers can be typed with keyboard shortcuts.",
       },
       {
         label: "Ear training",
-        text: "Intervals and chords to recognise by ear, played up, down or together. Learners start with an easy set of five intervals, and each one can be learned by its sound or tied to a tune they know.",
+        text: "Intervals and chords to recognise by ear, played up, down or together. It is still marked as beta. Learners start with an easy set of five intervals, and each one can be learned by its sound or tied to a tune they know.",
       },
       {
         label: "Sound and pitch",
@@ -367,11 +367,11 @@ export const projects: ProjectData[] = [
       },
       {
         label: "Reference",
-        text: "A full-neck reference shows every note, plus scales and triads, and tapping a note highlights it everywhere on the neck.",
+        text: "A full-neck reference shows every note up to the 22nd fret, plus scales and triads. Tapping a note highlights it everywhere on the neck, and tapping one on the neck plays it.",
       },
       {
         label: "Progress",
-        text: "History shows accuracy over time, the weakest notes and a heat map of the whole fretboard. It stays on the device by default. An optional account backs it up and syncs it across devices, progress can be exported to a file and imported from one, and a quiz can be shared as a challenge for a friend.",
+        text: "History shows your fretboard filling up as you learn it, your week, milestones and your weakest notes. It stays on the device by default. An optional account backs it up and syncs it across devices, progress can be exported to a file and imported from one, and a quiz can be shared as a challenge for a friend.",
       },
       {
         label: "Build",
@@ -383,8 +383,8 @@ export const projects: ProjectData[] = [
         type: "full",
         items: [
           {
-            src: "/frettie_quiz.webp",
-            alt: "A Frettie quiz question: a yellow question mark on a fretboard marks a note to name, with a Replay button and a grid of note buttons below.",
+            src: "/sticky-frets_quiz.webp",
+            alt: "A Sticky Frets quiz question: a white question mark on the D string marks a note to name, with a piano-style row of answer keys below the fretboard.",
             aspect: "landscape",
             position: "object-top",
           },
@@ -394,15 +394,15 @@ export const projects: ProjectData[] = [
         type: "two-up",
         items: [
           {
-            src: "/frettie_notes.webp",
-            alt: "Frettie’s All notes reference: every note labelled across the whole neck, with note filters and tabs for notes, scales and triads.",
+            src: "/sticky-frets_notes.webp",
+            alt: "Sticky Frets’ All notes reference: every note labelled across the whole neck up to the 22nd fret, with note filters and tabs for notes, scales and triads.",
             aspect: "landscape",
             position: "object-top",
             caption: "Whole-neck note reference",
           },
           {
-            src: "/frettie_tuner.webp",
-            alt: "Frettie’s tuner: a needle meter between flat and sharp, a Start tuner button, string selection and a choice of tunings with an A4 reference of 440 Hz.",
+            src: "/sticky-frets_tuner.webp",
+            alt: "Sticky Frets’ tuner: a needle meter between flat and sharp, a Start tuner button, string selection and a tuning dropdown with an A4 reference of 440 Hz.",
             aspect: "landscape",
             position: "object-top",
             caption: "Microphone tuner",
@@ -413,8 +413,8 @@ export const projects: ProjectData[] = [
         type: "full",
         items: [
           {
-            src: "/frettie_mobile.webp",
-            alt: "Frettie on a phone: the fretboard, a streak counter, the mode selector and fret range sliders, a yellow Start quiz button and a bottom tab bar.",
+            src: "/sticky-frets_mobile.webp",
+            alt: "Sticky Frets on a phone: the fretboard, left-handed and test sound buttons, a streak counter, the mode selector and fret range controls, a Start smart review button and a bottom tab bar.",
             aspect: "phone",
             position: "object-top",
           },
